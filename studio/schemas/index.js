@@ -187,4 +187,16 @@ export const bookingEnquiry = defineType({
   preview: { select: { title: "title", subtitle: "eventType", status: "status" }, prepare: ({ title, subtitle, status }) => ({ title: (status === "New" ? "🟡 " : "") + (title || "Enquiry"), subtitle }) }
 });
 
-export const schemaTypes = [upcomingEvent, pastEvent, galleryPhoto, artist, supplier, serviceCategory, eventPackage, socialLink, bookingEnquiry];
+export const instagramPost = defineType({
+  name: "instagramPost", title: "Instagram on homepage", type: "document",
+  description: "Paste links to your best Instagram reels or posts. They play on the homepage, newest order number first.",
+  fields: [
+    defineField({ name: "url", title: "Instagram reel or post link", type: "url", description: "Open the reel on Instagram, tap Share > Copy link, paste here.", validation: (r) => r.required().uri({ scheme: ["https"] }).custom((v) => !v || /instagram\.com\/(p|reel|reels|tv)\//.test(v) || "Use a link to one post or reel, like https://www.instagram.com/reel/ABC123/") }),
+    defineField({ name: "title", title: "Note (only for you)", type: "string" }),
+    position, hidden
+  ],
+  orderings: [{ title: "Order", name: "pos", by: [{ field: "position", direction: "asc" }] }],
+  preview: { select: { title: "title", subtitle: "url" }, prepare: ({ title, subtitle }) => ({ title: title || "Instagram post", subtitle }) }
+});
+
+export const schemaTypes = [upcomingEvent, pastEvent, galleryPhoto, artist, supplier, serviceCategory, eventPackage, instagramPost, socialLink, bookingEnquiry];

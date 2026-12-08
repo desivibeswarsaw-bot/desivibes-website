@@ -15,6 +15,7 @@ const TYPES = {
   ServiceCategories: { type: "serviceCategory", img: ["image"] },
   Packages: { type: "eventPackage", img: ["heroImage"], rich: ["inclusions", "addOns"] },
   SocialLinks: { type: "socialLink" },
+  InstagramPosts: { type: "instagramPost" },
   BookingEnquiries: { type: "bookingEnquiry" }
 };
 const FIELD = /^[A-Za-z]\w*$/;

@@ -232,7 +232,7 @@ if (page === "index") {
   <section class="section wrap home-moments" id="homeMomentsWrap">${section("REAL PEOPLE · REAL NIGHTS", "ON THE <em>DANCE FLOOR</em>", "Moments from our latest Desi Vibes night in Warsaw.")}<div id="homeMoments"></div><p style="text-align:center;margin-top:30px"><a class="btn gold" href="gallery.html">VIEW FULL GALLERY ↗</a></p></section>
   <section class="statement rv"><div class="wrap"><p class="statement-text">We don't just throw parties. We create the nights <em>people talk about.</em></p></div></section>
   <section class="section alt"><div class="wrap feature rv"><div class="feature-media">${img("", 0, 0, PIC.real2, "Desi Vibes night in Warsaw")}</div><div><span class="eyebrow">OUR STORY</span><h2>THE DESI EXPERIENCE <em>IN POLAND.</em></h2><p>Desi Vibes brings Bollywood, Punjabi and international music to Warsaw. Every night brings the Desi community and friends from all over the world together on one dance floor, with themed nights for Diwali, Holi, Valentine's and New Year's Eve.</p><a class="btn" href="about.html">DISCOVER OUR STORY ↗</a></div></div></section>
-  <section class="section wrap social-section">${section("JOIN THE COMMUNITY", "NEVER MISS A <em>NIGHT.</em>", "New events, posters and highlights are announced first on our socials.")}<div class="social-showcase rv"><div class="social-image" style="background-image:url(${PIC.home})"></div><div class="social-content"><span class="eyebrow">DESI VIBES COMMUNITY</span><h2>BE THE FIRST <em>TO KNOW.</em></h2><p>Follow us for event announcements, early tickets and highlights from every night.</p><div class="social-buttons" id="socialButtons"></div></div></div></section>`;
+  <section class="section wrap social-section">${section("JOIN THE COMMUNITY", "NEVER MISS A <em>NIGHT.</em>", "New events, posters and highlights are announced first on our socials.")}<div class="social-showcase rv"><div class="social-image" style="background-image:url(${PIC.home})"></div><div class="social-content"><span class="eyebrow">DESI VIBES COMMUNITY</span><h2>BE THE FIRST <em>TO KNOW.</em></h2><p>Follow us for event announcements, early tickets and highlights from every night.</p><a class="btn ig-follow" href="https://www.instagram.com/desivibez.warsaw/" target="_blank" rel="noopener"><span class="ig-ic" aria-hidden="true"></span>FOLLOW @DESIVIBEZ.WARSAW</a><div class="social-buttons" id="socialButtons"></div></div></div><div id="igFeed" class="ig-feed"></div></section>`;
   loadEvents(6).then((i) => {
     if (i && !i.length) fill("#homeEvents", `<div class="empty teaser"><div class="eyebrow">DESI VIBES / WHAT'S NEXT</div><h3>THE NEXT NIGHT IS COMING SOON</h3><p>Follow us on Instagram or message us on WhatsApp to hear first when tickets go on sale.</p><a class="btn gold" href="https://www.instagram.com/desivibez.warsaw/" target="_blank" rel="noopener">FOLLOW ON INSTAGRAM ↗</a> <a class="btn" href="${WA}" target="_blank" rel="noopener">WHATSAPP US ↗</a></div>`);
     else { fill("#homeEvents", eventRows(i) + `<p style="text-align:center"><a class="btn" href="events.html">ALL EVENTS ↗</a></p>`); if (typeof tagLong === "function") tagLong(); }
@@ -704,3 +704,23 @@ function pastCards(items) {
     return `<article class="pe-card rv" style="--d:${Math.min(i, 8) * 70}ms"><a href="${link}" aria-label="${esc(main)}"><div class="pe-media"><span class="pe-blur" style="background-image:url('${esc(photo)}')"></span><img loading="lazy" src="${esc(photo)}" alt="${esc(main)} poster">${d ? `<span class="pe-date"><b>${esc(day)}</b><i>${esc(mon)}</i><small>${esc(yr)}</small></span>` : ""}</div><div class="pe-body"><h3>${esc(main)}</h3><p class="pe-sub">${esc(sub || "Desi Vibes night")}</p><p class="pe-place"><span aria-hidden="true">⌖</span>${esc(place || "Warsaw")}</p><span class="pe-btn">${g._kind === "up" ? "EVENT DETAILS" : "PHOTOS &amp; DETAILS"} <span aria-hidden="true">→</span></span></div></a></article>`;
   }).join("")}</div>`;
 }
+
+// ===== Instagram wall on the homepage: reels/posts chosen in the admin, else the latest event posters =====
+const IG_URL = "https://www.instagram.com/desivibez.warsaw/";
+async function renderIgFeed() {
+  const box = $("#igFeed"); if (!box) return;
+  const posts = (await q("InstagramPosts", { filters: [PUB], sort: [{ field: "position", direction: "asc" }], limit: 6 })) || [];
+  const links = posts.map((p) => { const m = String(p.url || "").match(/^https:\/\/(www\.)?instagram\.com\/(p|reel|reels|tv)\/([\w-]+)/); return m ? `https://www.instagram.com/${m[2] === "reels" ? "reel" : m[2]}/${m[3]}/` : ""; }).filter(Boolean);
+  const head = `<div class="ig-head"><div><span class="eyebrow">@DESIVIBEZ.WARSAW</span><h3>LATEST ON <em>INSTAGRAM</em></h3></div><a class="btn ig-follow small" href="${IG_URL}" target="_blank" rel="noopener"><span class="ig-ic" aria-hidden="true"></span>FOLLOW US</a></div>`;
+  if (links.length) {
+    box.innerHTML = head + `<div class="ig-embeds">${links.map((u) => `<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#0d0b09;border:1px solid rgba(212,175,55,.35);margin:0;min-width:0;width:100%"><a href="${esc(u)}" target="_blank" rel="noopener">View on Instagram</a></blockquote>`).join("")}</div>`;
+    if (!document.querySelector('script[src*="instagram.com/embed.js"]')) { const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc); }
+    else if (window.instgrm) window.instgrm.Embeds.process();
+    return;
+  }
+  const past = (await loadPast(6)) || [];
+  const tiles = past.filter((g) => g.coverImage).slice(0, 6);
+  if (!tiles.length) return;
+  box.innerHTML = head + `<div class="ig-grid">${tiles.map((g) => `<a class="ig-tile" href="${IG_URL}" target="_blank" rel="noopener" aria-label="${esc(cleanTitle(g.title).main)} on Instagram"><img loading="lazy" src="${esc(pic(g.coverImage, 600, 600))}" alt="${esc(cleanTitle(g.title).main)} poster"><span class="ig-over"><span class="ig-ic" aria-hidden="true"></span><b>${esc(cleanTitle(g.title).main)}</b></span></a>`).join("")}</div>`;
+}
+if (page === "index") renderIgFeed();

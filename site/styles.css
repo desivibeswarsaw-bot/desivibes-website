@@ -509,3 +509,22 @@ body{background:radial-gradient(1200px 700px at 10% -10%,rgba(123,63,228,.10),tr
 .wa-float{box-shadow:0 10px 30px -8px rgba(37,211,102,.6)}
 @media(max-width:600px){.evx-hero h1{font-size:32px}.evx-cta .btn.gold{min-width:0}.pa-title{font-size:28px}}
 .evx-poster .pa-logo,.ev-art .pa-logo{width:74px;height:74px;aspect-ratio:1/1;object-fit:cover;flex:none}
+/* Instagram wall */
+.ig-follow{border:0;color:#fff;background:linear-gradient(45deg,#f9ce34,#ee2a7b 45%,#6228d7);box-shadow:0 12px 30px -10px rgba(238,42,123,.6);margin:6px 0 14px;gap:10px}
+.ig-follow:hover{color:#fff;background:linear-gradient(45deg,#ffd84f,#ff3d8b 45%,#7440f0);filter:none}
+.ig-ic{width:16px;height:16px;border:2px solid currentColor;border-radius:5px;position:relative;display:inline-block;flex:none}
+.ig-ic:before{content:"";position:absolute;inset:3px;border:2px solid currentColor;border-radius:50%}
+.ig-ic:after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:currentColor;top:1px;right:1px}
+.ig-feed{margin-top:46px}
+.ig-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.ig-head h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,36px);margin:8px 0 0}
+.ig-head h3 em{font-style:normal;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#a46bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ig-tile{position:relative;aspect-ratio:1/1;overflow:hidden;border:1px solid rgba(212,175,55,.25)}
+.ig-tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ig-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;color:#fff;font-size:11px;letter-spacing:.08em;background:linear-gradient(45deg,rgba(249,206,52,.75),rgba(238,42,123,.78) 50%,rgba(98,40,215,.8));opacity:0;transition:opacity .3s}
+.ig-over .ig-ic{width:26px;height:26px}
+.ig-tile:hover img{transform:scale(1.07)}.ig-tile:hover .ig-over{opacity:1}
+.ig-embeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:900px){.ig-grid{grid-template-columns:repeat(3,1fr)}.ig-embeds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ig-grid{grid-template-columns:repeat(2,1fr)}.ig-embeds{grid-template-columns:1fr}.ig-head{flex-direction:column;align-items:flex-start}}

@@ -26,6 +26,7 @@ const S_ITEMS = [
   ["supplier", "🔊 Service providers"],
   ["serviceCategory", "🗂️ Service types"],
   ["eventPackage", "✨ Event planning packages"],
+  ["instagramPost", "📱 Instagram on homepage"],
   ["bookingEnquiry", "📩 Booking enquiries"],
   ["socialLink", "🔗 Social links"]
 ];
@@ -40,7 +41,7 @@ export default defineConfig({
     title: "Content",
     structure: (S) => S.list().title("Desi Vibes").items(S_ITEMS.flatMap(([type, title], i) => {
       const item = S.documentTypeListItem(type).title(title);
-      return i === 7 ? [S.divider(), item] : [item];
+      return i === 8 ? [S.divider(), item] : [item];
     }))
   })],
   schema: { types: schemaTypes },
