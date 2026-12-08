@@ -6,7 +6,7 @@ import sharp from "sharp";
 const root = process.cwd(); const tmp = path.join(root, "media-tmp"); await fs.mkdir(tmp, { recursive: true });
 const docs = [];
 
-const SPONSORS = [["coco-lounge", "Coco Lounge", "coco-lounge.png"], ["dj-viru", "DJ VIRU", "dj-viru.png"]];
+const SPONSORS = [["coco-lounge", "Coco Lounge", "coco-lounge.png"], ["dj-viru", "DJ VIRU", "dj-viru.png"], ["coco-shisha", "Coco Shisha", "coco-shisha.png"], ["razvi-events", "Razvi Events", "razvi-events.png"], ["tygmont", "Tygmont Live Club", "tygmont.png"]];
 SPONSORS.forEach(([id, title, file], i) => docs.push({ _id: `sponsor-${id}`, _type: "sponsor", title, logo: { _type: "image", _sanityAsset: `image@file://${path.join(root, "media/sponsors", file)}` }, position: i + 1, hidden: false }));
 
 // Best extra Diwali photos, best first (numbers from the Drive file names).
@@ -14,7 +14,7 @@ const PICKS = ["023","140","052","208","206","046","015","183","022","065","205"
 const rows = Object.fromEntries((await fs.readFile("media/diwali-drive.tsv", "utf8")).trim().split("\n").map((l) => l.split("\t")).map(([id, t]) => [(t.match(/(\d+)\.jpg$/i) || [])[1], id]));
 const get = async (u) => { for (let t = 0; t < 4; t++) { try { const r = await fetch(u); if (r.ok) return Buffer.from(await r.arrayBuffer()); } catch {} await new Promise((r) => setTimeout(r, 2000 * (t + 1))); } throw new Error("download failed " + u); };
 let pos = 39;
-for (const n of PICKS) {
+for (const n of process.env.ONLY_SPONSORS ? [] : PICKS) {
   const id = rows[n]; if (!id) { console.log("missing", n); continue; }
   const out = path.join(tmp, `diwali-glowfest-${n}.jpg`);
   const b = await get(`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`);

@@ -3,6 +3,16 @@
 name: Add content to Sanity
 on:
   workflow_dispatch:
+    inputs:
+      only_sponsors:
+        description: "Only sponsors (skip photos)"
+        type: boolean
+        default: false
+      mode:
+        description: "missing = only add new items (safe); replace = overwrite the same items"
+        default: missing
+        type: choice
+        options: [missing, replace]
 jobs:
   add:
     runs-on: ubuntu-24.04
@@ -15,7 +25,9 @@ jobs:
         working-directory: studio
       - run: npm i --no-save sharp@0.34
       - run: node scripts/add-content.mjs
-      - run: npx sanity dataset import ../seed/additions.ndjson production --missing
+        env:
+          ONLY_SPONSORS: ${{ inputs.only_sponsors && '1' || '' }}
+      - run: npx sanity dataset import ../seed/additions.ndjson production --${{ inputs.mode }}
         working-directory: studio
         env:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
