@@ -35,7 +35,7 @@ for (const mobile of [false, true]) {
     }
     const name = (mobile ? "m-" : "d-") + p.replace(/[^\w]+/g, "_");
     await page.screenshot({ path: `shots/${name}.png`, fullPage: !mobile && ["index.html", "events.html"].includes(p) ? false : false });
-    if (!mobile && ["index.html", "events.html", "event.html?id=f221681", "gallery.html?id=past-diwali-glowfest-2026"].includes(p)) await page.screenshot({ path: `shots/${name}-full.png`, fullPage: true });
+    if (!mobile && ["index.html", "events.html", "event.html?id=f221681", "gallery.html?id=past-diwali-glowfest-2026", "about.html"].includes(p)) await page.screenshot({ path: `shots/${name}-full.png`, fullPage: true });
     await page.close();
   }
   await ctx.close();
