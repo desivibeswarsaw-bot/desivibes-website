@@ -474,3 +474,38 @@ body.lb-open{overflow:hidden}
 .pe-card>a:hover .pe-btn span{transform:translateX(4px)}
 @media(max-width:980px){.pe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
 @media(max-width:560px){.pe-grid{gap:12px}.pe-body{padding:14px 12px 14px}.pe-body h3{font-size:15px}.pe-sub{font-size:11px;margin-bottom:8px}.pe-place{font-size:10px;margin-bottom:12px}.pe-btn{padding:10px 10px;font-size:8.5px;letter-spacing:.12em}.pe-date{top:8px;left:8px;min-width:44px;padding:6px 4px}.pe-date b{font-size:18px}.pe-date i{font-size:8px}.pe-date small{display:none}}
+/* v13 (2026-12-08): calmer event titles, designed poster when an event has no image, richer festive colour */
+:root{--rose:#e0457b;--violet:#7b3fe4;--teal:#16b3a6;--gold-grad:linear-gradient(100deg,#fff4d1 0%,#f3d27a 30%,#d4af37 60%,#f8e3a3 100%)}
+body{background:radial-gradient(1200px 700px at 10% -10%,rgba(123,63,228,.10),transparent 60%),radial-gradient(1000px 600px at 100% 10%,rgba(224,69,123,.08),transparent 60%),var(--bg)}
+.evx-hero h1{font-size:clamp(34px,3.6vw,58px);line-height:1.06;margin:14px 0 10px}
+.evx-tagline{font-size:18px;color:#f3d27a;letter-spacing:.02em}
+.evx-hero:after{background:radial-gradient(800px 480px at 82% 30%,rgba(212,175,55,.20),transparent 60%),radial-gradient(700px 500px at 10% 90%,rgba(224,69,123,.16),transparent 60%),radial-gradient(600px 420px at 55% 0%,rgba(123,63,228,.16),transparent 60%),linear-gradient(0deg,var(--bg) 0%,rgba(6,6,5,.5) 45%,rgba(6,6,5,.72))}
+.evx-cta .btn.gold,.btn.gold{background:var(--gold-grad);border-color:#e9c768;color:#120d05;box-shadow:0 10px 30px -10px rgba(212,175,55,.65)}
+.btn.gold:hover{filter:brightness(1.08);box-shadow:0 14px 36px -10px rgba(243,210,122,.85)}
+.evx-cta .btn.gold{min-height:58px;min-width:250px;font-size:13px;letter-spacing:.2em}
+.evx-chip{background:linear-gradient(135deg,rgba(212,175,55,.10),rgba(123,63,228,.06));border-color:rgba(212,175,55,.35)}
+/* Designed poster */
+.evx-poster-art,.ev-art{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:44px 30px;background:radial-gradient(120% 80% at 50% 0%,#3a1d4f 0%,#170c1f 45%,#070606 100%);aspect-ratio:4/5}
+.ev-art{aspect-ratio:auto;height:100%;min-height:320px}
+.evx-poster-art:after,.ev-art:after{content:"";position:absolute;inset:14px;border:1px solid rgba(243,210,122,.55);pointer-events:none}
+.pa-glow{position:absolute;inset:-30%;background:conic-gradient(from 200deg at 50% 50%,rgba(224,69,123,.35),rgba(212,175,55,.35),rgba(22,179,166,.25),rgba(123,63,228,.35),rgba(224,69,123,.35));filter:blur(60px);opacity:.75;animation:paSpin 18s linear infinite}
+@keyframes paSpin{to{transform:rotate(360deg)}}
+.evx-poster-art>*:not(.pa-glow),.ev-art>*:not(.pa-glow){position:relative;z-index:1}
+.pa-logo{width:74px;height:74px;border-radius:50%;box-shadow:0 0 0 1px rgba(243,210,122,.6),0 0 40px rgba(243,210,122,.35)}
+.pa-kicker{font-size:10px;letter-spacing:.38em;color:#f3d27a;font-weight:700}
+.pa-title{font-family:var(--serif);font-size:clamp(28px,3vw,44px);line-height:1.05;text-transform:uppercase;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+.pa-sub{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.9;max-width:90%}
+.pa-rule{width:80px;height:2px;background:var(--gold-grad);margin:6px 0}
+.pa-date{font-weight:700;letter-spacing:.08em;color:#fff}
+.pa-place{font-size:12px;color:#e9dcc0;letter-spacing:.06em}
+.pa-buy{margin-top:10px}
+/* Headings: gold accents get a gradient */
+.section-head h2 em,.hero h1 em,.evx-block h2 em,.social-content h2 em{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Cards and frames: warm glow on hover */
+.card:hover,.pe-card:hover,.ev:hover .ev-frame{box-shadow:0 20px 60px -20px rgba(224,69,123,.35),0 0 0 1px rgba(243,210,122,.55)}
+.eyebrow:before{background:linear-gradient(90deg,var(--rose),var(--gold))}
+.marquee{background:linear-gradient(90deg,#140a14,#0d0b09 30%,#0d0b09 70%,#0b1412)}
+.page-cta{background:radial-gradient(700px 300px at 20% 50%,rgba(224,69,123,.18),transparent 70%),radial-gradient(700px 300px at 80% 50%,rgba(123,63,228,.18),transparent 70%),#0a0808}
+.wa-float{box-shadow:0 10px 30px -8px rgba(37,211,102,.6)}
+@media(max-width:600px){.evx-hero h1{font-size:32px}.evx-cta .btn.gold{min-width:0}.pa-title{font-size:28px}}
+.evx-poster .pa-logo,.ev-art .pa-logo{width:74px;height:74px;aspect-ratio:1/1;object-fit:cover;flex:none}

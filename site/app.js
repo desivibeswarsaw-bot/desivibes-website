@@ -90,8 +90,10 @@ function warsawIso(s) {
   return new Date(guess - (shown - guess)).toISOString();
 }
 function fientaCity(addr) {
-  const last = String(addr || "").split(",").pop().trim();
-  return last.replace(/^\d{2}-\d{3}\s*/, "").replace(/^Warszawa$/i, "Warsaw") || "";
+  const parts = String(addr || "").split(",").map((x) => x.trim()).filter(Boolean);
+  const withZip = parts.find((x) => /^\d{2}-\d{3}\s+\S/.test(x));
+  const city = (withZip || parts.filter((x) => !/^województwo/i.test(x)).pop() || "").replace(/^\d{2}-\d{3}\s*/, "");
+  return city.replace(/^Warszawa$/i, "Warsaw");
 }
 async function fientaEvents() {
   if (fientaCache) return fientaCache;
@@ -99,9 +101,12 @@ async function fientaEvents() {
     const r = await fetch(FIENTA_API);
     const j = await r.json();
     fientaCache = (j.events || []).map((f) => ({
-      _id: "f" + f.id, fientaId: f.id, source: "fienta", published: true, status: "Scheduled",
-      title: f.title || "Desi Vibes event", startDate: warsawIso(f.starts_at), endDate: warsawIso(f.ends_at),
-      venue: f.venue || "", address: f.address || "", city: fientaCity(f.address), country: "Poland",
+      _id: "f" + f.id, fientaId: f.id, source: "fienta", published: true,
+      status: /sold/i.test(f.sale_status || "") ? "Sold out" : /cancel/i.test(f.event_status || "") ? "Cancelled" : /postpon/i.test(f.event_status || "") ? "Postponed" : "Scheduled",
+      title: cleanTitle(f.title || "Desi Vibes event").main, tagline: cleanTitle(f.title || "").sub,
+      priceFrom: String(f.price_from_string || "").replace(/^From\s+/i, ""),
+      startDate: f.starts_at_utc || warsawIso(f.starts_at), endDate: f.ends_at_utc || warsawIso(f.ends_at),
+      venue: f.venue || "", address: String(f.address || "").split(",").map((x) => x.trim()).filter((x) => x && !/^województwo/i.test(x)).join(", "), city: fientaCity(f.address), country: "Poland",
       description: f.description || "", ticketUrl: f.buy_tickets_url || f.url || "", fientaUrl: f.url || "", poster: f.image_url || ""
     }));
   } catch (e) { console.warn("Fienta events could not be loaded", e); fientaCache = []; }
@@ -114,7 +119,7 @@ async function loadEvents(limit) {
   const list = (cms || []).slice();
   fi.forEach((f) => {
     const dup = list.find((c) => sameUrl(c.ticketUrl, f.ticketUrl) || sameUrl(c.ticketUrl, f.fientaUrl) || (String(c.title || "").trim().toLowerCase() === f.title.trim().toLowerCase() && isoOf(c.startDate).slice(0, 10) === f.startDate.slice(0, 10)));
-    if (dup) { ["venue", "city", "description", "poster", "ticketUrl", "endDate"].forEach((k) => { if (!dup[k]) dup[k] = f[k]; }); }
+    if (dup) { ["venue", "city", "description", "poster", "ticketUrl", "endDate", "tagline", "priceFrom"].forEach((k) => { if (!dup[k]) dup[k] = f[k]; }); }
     else list.push(f);
   });
   const cutoff = Date.now() - 6 * 3600e3;
@@ -146,7 +151,7 @@ function eventRows(items) {
     const buy = t && !off ? `<a class="btn gold small" target="_blank" rel="noopener" href="${esc(t)}">BUY TICKETS ↗</a>` : "";
     const link = `event.html?id=${encodeURIComponent(e._id)}`;
     const place = [e.venue, e.city].filter(Boolean).join(" · ");
-    return `<article class="ev${i % 2 ? " flip" : ""}" style="--i:${i}"><a class="ev-media" href="${link}" aria-label="${esc(e.title)}">${img(e.poster, 1400, 800, PIC.party, e.title + " poster")}</a><div class="ev-frame">${status}<div class="ev-meta">${evMeta(e)}</div><h3><a href="${link}">${esc(e.title)}</a></h3>${e.tagline ? `<p class="ev-tag">${esc(e.tagline)}</p>` : ""}<dl class="ev-facts">${[["WHERE", place], ["LINE-UP", e.artists], ["MUSIC", e.music], ["TICKETS FROM", e.priceFrom]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><div class="ev-actions">${buy}<a class="btn small" href="${link}">FULL DETAILS ↗</a></div></div></article>`;
+    return `<article class="ev${i % 2 ? " flip" : ""}" style="--i:${i}"><a class="ev-media" href="${link}" aria-label="${esc(e.title)}">${e.poster ? img(e.poster, 1400, 800, PIC.party, e.title + " poster") : `<div class="ev-art"><div class="pa-glow"></div><img class="pa-logo" src="${LOGO}" alt=""><span class="pa-kicker">DESI VIBES PRESENTS</span><b class="pa-title">${esc(e.title)}</b>${e.tagline ? `<span class="pa-sub">${esc(e.tagline)}</span>` : ""}</div>`}</a><div class="ev-frame">${status}<div class="ev-meta">${evMeta(e)}</div><h3><a href="${link}">${esc(e.title)}</a></h3>${e.tagline ? `<p class="ev-tag">${esc(e.tagline)}</p>` : ""}<dl class="ev-facts">${[["WHERE", place], ["LINE-UP", e.artists], ["MUSIC", e.music], ["TICKETS FROM", e.priceFrom]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><div class="ev-actions">${buy}<a class="btn small" href="${link}">FULL DETAILS ↗</a></div></div></article>`;
   }).join("") + `</div>`;
 }// Artists
 const artistCards = (items) => !items.length ? `<div class="empty"><h3>No artists in this category yet</h3><p>New artist profiles are added regularly.</p></div>` :
@@ -628,7 +633,7 @@ function renderEventV11() {
     const buyBtn = (cls) => canBuy ? `<a class="btn gold ${cls || ""}" target="_blank" rel="noopener" href="${esc(t)}">BUY TICKETS ↗</a>` : `<span class="btn evx-disabled ${cls || ""}">${ended ? "EVENT HAS ENDED" : off ? esc(st.toUpperCase()) : "TICKETS COMING SOON"}</span>`;
     const chip = (ic, label, val) => val ? `<div class="evx-chip"><span class="evx-ic" aria-hidden="true">${ic}</span><span><small>${label}</small><b>${esc(val)}</b></span></div>` : "";
     // Hero
-    fill("#evxHero", `<div class="evx-bg" style="background-image:url('${esc(posterSrc)}')"></div><div class="wrap evx-hero-in"><div class="evx-hero-copy"><a class="back" href="events.html">← ALL EVENTS</a><span class="eyebrow">DESI VIBES PRESENTS</span>${st && !/^scheduled$/i.test(st) ? `<span class="ev-status${off ? " off" : ""}">${esc(st)}</span>` : ended ? `<span class="ev-status off">PAST EVENT</span>` : ""}<h1>${esc(e.title)}</h1>${e.tagline ? `<p class="evx-tagline">${esc(e.tagline)}</p>` : `<p class="evx-tagline">Feel the vibes in Poland! One night, one dance floor, one Desi family.</p>`}<div class="evx-chips">${chip("◷", "DATE", evLongDate(e.startDate) || "To be announced")}${chip("♪", "START", evTime(e.startDate))}${chip("⌖", "VENUE", place || "To be announced")}${chip("◆", "TICKETS FROM", e.priceFrom)}</div><div class="evx-cta">${buyBtn()}<a class="btn" target="_blank" rel="noopener" href="${esc(waMsg)}">ASK ON WHATSAPP ↗</a></div>${iso && !ended ? `<div class="evx-cd"><span class="eyebrow">THE PARTY STARTS IN</span><div class="cd" data-cd="${iso}">${cdText(iso)}</div></div>` : ""}</div><figure class="evx-poster"><img src="${esc(posterSrc)}" alt="${esc(e.title)} poster"></figure></div>`);
+    fill("#evxHero", `<div class="evx-bg" style="background-image:url('${esc(posterSrc)}')"></div><div class="wrap evx-hero-in"><div class="evx-hero-copy"><a class="back" href="events.html">← ALL EVENTS</a><span class="eyebrow">DESI VIBES PRESENTS</span>${st && !/^scheduled$/i.test(st) ? `<span class="ev-status${off ? " off" : ""}">${esc(st)}</span>` : ended ? `<span class="ev-status off">PAST EVENT</span>` : ""}<h1>${esc(e.title)}</h1>${e.tagline ? `<p class="evx-tagline">${esc(e.tagline)}</p>` : `<p class="evx-tagline">Feel the vibes in Poland! One night, one dance floor, one Desi family.</p>`}<div class="evx-chips">${chip("◷", "DATE", evLongDate(e.startDate) || "To be announced")}${chip("♪", "START", evTime(e.startDate))}${chip("⌖", "VENUE", place || "To be announced")}${chip("◆", "TICKETS FROM", e.priceFrom)}</div><div class="evx-cta">${buyBtn()}<a class="btn" target="_blank" rel="noopener" href="${esc(waMsg)}">ASK ON WHATSAPP ↗</a></div>${iso && !ended ? `<div class="evx-cd"><span class="eyebrow">THE PARTY STARTS IN</span><div class="cd" data-cd="${iso}">${cdText(iso)}</div></div>` : ""}</div>${e.poster ? `<figure class="evx-poster"><img src="${esc(posterSrc)}" alt="${esc(e.title)} poster"></figure>` : `<figure class="evx-poster evx-poster-art" aria-label="${esc(e.title)}"><div class="pa-glow"></div><img class="pa-logo" src="${LOGO}" alt=""><span class="pa-kicker">DESI VIBES PRESENTS</span><b class="pa-title">${esc(e.title)}</b>${e.tagline ? `<span class="pa-sub">${esc(e.tagline)}</span>` : ""}<span class="pa-rule"></span><span class="pa-date">${esc(evLongDate(e.startDate) || "")}</span><span class="pa-place">${esc(place || "")}</span>${canBuy ? `<a class="btn gold pa-buy" target="_blank" rel="noopener" href="${esc(t)}">BUY TICKETS ↗</a>` : ""}</figure>`}</div>`);
     // At a glance
     const glance = [["◷", "DATE", evLongDate(e.startDate)], ["♪", "START TIME", evTime(e.startDate)], ["⚑", "DOORS OPEN", e.doorsOpen], ["☾", "ENDS", evTime(e.endDate)], ["⌖", "VENUE", e.venue], ["✉", "ADDRESS", e.address], ["◎", "CITY", [e.city, e.country].filter(Boolean).join(", ")], ["♫", "MUSIC", e.music || EV_DEFAULTS.music], ["★", "LINE-UP", e.artists], ["◆", "TICKETS FROM", e.priceFrom], ["⚠", "AGE", e.ageLimit || EV_DEFAULTS.ageLimit], ["✧", "DRESS CODE", e.dressCode || EV_DEFAULTS.dressCode]].filter(([, , v]) => v);
     const hi = evLines(e.highlights); const gtk = evLines(e.goodToKnow); const fq = evFaq(e.eventFaq);
