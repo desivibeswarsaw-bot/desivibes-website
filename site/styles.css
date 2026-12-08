@@ -366,7 +366,7 @@ body.lb-open{overflow:hidden}
 .hero-collage:before{content:"";position:absolute;right:-18px;top:-18px;width:38%;height:38%;border-top:2px solid #d4af37;border-right:2px solid #d4af37}
 }
 @media(prefers-reduced-motion:reduce){.hero-collage{animation:none}}
-@media(max-width:1179px){.hero5.has-collage:before{background-image:linear-gradient(0deg,rgba(5,5,5,.95) 8%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.35)),url("https://static.wixstatic.com/media/b140ba_5cd8332531604ed5a97c19100c819672~mv2.jpg/v1/fill/w_1400,h_1000,al_c,q_85/b140ba_5cd8332531604ed5a97c19100c819672~mv2.jpg");background-position:42% center!important}}
+@media(max-width:1179px){.hero5.has-collage:before{background-image:linear-gradient(0deg,rgba(5,5,5,.95) 8%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.35)),url("https://cdn.sanity.io/images/kkp3crlc/production/13f983560ad0a819b0f70e89321d0404f2c6dd9b-2400x1350.jpg?w=1600&h=1600&fit=crop&crop=center&auto=format&q=82");background-position:42% center!important}}
 
 /* ===== v11 event page: captions for every detail, booking box, FAQ ===== */
 .ev-tag{font-size:14px;color:#d9d0c4;margin:-8px 0 16px;max-width:520px}
@@ -617,3 +617,5 @@ body{background:radial-gradient(1200px 700px at 10% -10%,rgba(123,63,228,.10),tr
 .sp-logo:hover{transform:translateY(-3px);box-shadow:0 18px 40px -16px rgba(212,175,55,.55),inset 0 1px 0 #fff}
 .sp-logo:hover img{transform:none}
 @media(max-width:600px){.sp-logo{height:84px;width:156px;padding:10px 16px}.sp-logo img{max-height:60px;max-width:120px}}
+
+@media(max-width:1179px){.hero5.has-collage:before{background-position:center,58% center!important;background-size:cover!important}}
