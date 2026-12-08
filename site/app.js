@@ -385,7 +385,7 @@ if (page === "about") {
     const venues = [...new Set(p.map((g) => String(g.venue || "").split(/\s+-\s+|,/)[0].trim()).filter(Boolean))];
     const first = p.map((g) => g.eventDate).filter(Boolean).sort()[0];
     const years = first ? Math.max(1, new Date().getFullYear() - Number(first.slice(0, 4))) : 0;
-    const stats = [[p.length ? p.length + "+" : "15+", "NIGHTS HOSTED"], [venues.length || 7, "WARSAW VENUES"], [first ? first.slice(0, 4) : "2023", "DANCING SINCE"], [(artists || []).length ? (artists || []).length + "+" : "2+", "RESIDENT ARTISTS"]];
+    const stats = [[p.length ? p.length + "+" : "15+", "NIGHTS HOSTED"], [venues.length || 7, "WARSAW VENUES"], [first ? first.slice(0, 4) : "2023", "DANCING SINCE"], ((artists || []).length >= 3 ? [(artists || []).length + "+", "RESIDENT ARTISTS"] : ["14+", "YEARS BEHIND THE DECKS"])];
     fill("#abStats", stats.map(([n, l]) => `<div class="ab-stat"><b>${esc(n)}</b><span>${l}</span></div>`).join(""));
     fill("#abVenues", venues.map((v) => `<span>${esc(v)}</span>`).join(""));
   });
@@ -813,7 +813,7 @@ async function renderSponsors() {
   if (!box) return;
   const list = ((await q("Sponsors", { filters: [PUB], sort: [{ field: "position", direction: "asc" }], limit: 60 })) || []).filter((x) => x.logo);
   if (!list.length) return;
-  const one = list.map((x) => { const inner = `<img loading="lazy" src="${esc(x.logo.split("?")[0] + "?h=120&fit=max&auto=format")}" alt="${esc(x.title)}" title="${esc(x.title)}">`; return safeUrl(x.url) ? `<a class="sp-logo" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${inner}</a>` : `<span class="sp-logo">${inner}</span>`; }).join("");
+  const one = list.map((x) => { const inner = `<img decoding="async" src="${esc(x.logo.split("?")[0] + "?h=120&fit=max&auto=format")}" alt="${esc(x.title)}" title="${esc(x.title)}">`; return safeUrl(x.url) ? `<a class="sp-logo" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${inner}</a>` : `<span class="sp-logo">${inner}</span>`; }).join("");
   const reps = list.length < 6 ? 3 : 2;
   box.innerHTML = `<section class="sp-strip"><div class="wrap sp-head"><span class="eyebrow">PROUDLY SUPPORTED BY</span><h3>Our sponsors &amp; partners</h3></div><div class="sp-track" style="--sp-dur:${Math.max(20, list.length * 4)}s"><div class="sp-row">${one.repeat(reps)}</div><div class="sp-row" aria-hidden="true">${one.repeat(reps)}</div></div></section>`;
 }
