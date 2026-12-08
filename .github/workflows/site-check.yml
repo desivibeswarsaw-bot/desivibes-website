@@ -1,0 +1,29 @@
+# Opens every page of the live site in a real browser, checks for errors and saves screenshots
+# to the "screenshots" branch. Run from the Actions tab.
+name: Site check
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Site address"
+        default: "https://desivibes.pages.dev"
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1.57.0 && npx playwright install --with-deps chromium
+      - run: node scripts/site-check.mjs "${{ inputs.url }}"
+      - name: Save screenshots to the screenshots branch
+        if: always()
+        run: |
+          cd shots
+          git init -q -b screenshots
+          git -c user.name=site-check -c user.email=site-check@users.noreply.github.com add -A
+          git -c user.name=site-check -c user.email=site-check@users.noreply.github.com commit -qm "Screenshots $(date -u +%F_%H%M)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screenshots

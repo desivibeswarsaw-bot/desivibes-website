@@ -1,0 +1,36 @@
+// Live site check: every page loads its content without errors; screenshots go to ./shots
+import { chromium } from "playwright";
+import { mkdirSync, writeFileSync } from "node:fs";
+const base = (process.argv[2] || "https://desivibes.pages.dev").replace(/\/$/, "");
+mkdirSync("shots", { recursive: true });
+const pages = [
+  ["index.html", ["DESI VIBES"]], ["events.html", ["DIWALI GLOWFEST 2026"]], ["gallery.html", ["DIWALI GLOWFEST"]],
+  ["gallery.html?id=past-diwali-glowfest-2026", ["38 PHOTOS"]], ["artists.html", ["DJ VIRU"]], ["artist.html?id=artist-dj-viru", ["Why book DJ VIRU"]],
+  ["services.html", ["Sound & Lighting"]], ["service.html?category=sound", ["Sound & Lighting"]], ["packages.html", ["Wedding Entertainment"]],
+  ["contact.html", []], ["about.html", []], ["faq.html", []], ["partner.html", []], ["admin/", []]
+];
+const browser = await chromium.launch();
+const report = [];
+for (const mobile of [false, true]) {
+  const ctx = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } });
+  for (const [p, must] of pages) {
+    if (mobile && !["index.html", "events.html", "gallery.html?id=past-diwali-glowfest-2026", "artist.html?id=artist-dj-viru", "admin/"].includes(p)) continue;
+    const page = await ctx.newPage(); const errs = [];
+    page.on("pageerror", (e) => errs.push(e.message));
+    page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
+    try { await page.goto(`${base}/${p}`, { waitUntil: "networkidle", timeout: 45000 }); } catch (e) { errs.push("load: " + e.message); }
+    await page.waitForTimeout(2500);
+    const text = (await page.evaluate(() => document.body.innerText).catch(() => "")).toLowerCase();
+    const miss = must.filter((s) => !text.includes(s.toLowerCase()));
+    const failed = text.includes("content could not be loaded");
+    report.push({ page: p, mobile, ok: !miss.length && !failed && !errs.length, miss, failed, errs: errs.slice(0, 4) });
+    const name = (mobile ? "m-" : "d-") + p.replace(/[^\w]+/g, "_");
+    await page.screenshot({ path: `shots/${name}.png`, fullPage: !mobile && ["index.html", "events.html"].includes(p) ? false : false });
+    if (!mobile && ["index.html", "events.html", "gallery.html?id=past-diwali-glowfest-2026"].includes(p)) await page.screenshot({ path: `shots/${name}-full.png`, fullPage: true });
+    await page.close();
+  }
+  await ctx.close();
+}
+await browser.close();
+writeFileSync("shots/report.json", JSON.stringify(report, null, 1));
+for (const r of report) console.log((r.ok ? "OK  " : "BAD ") + (r.mobile ? "[mobile] " : "") + r.page + (r.ok ? "" : " " + JSON.stringify(r)));
