@@ -1,0 +1,13 @@
+# Fetches one address of the live site and prints the answer (for quick health checks).
+name: Probe
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Address"
+        default: "https://desivibes.pages.dev/api/enquiry"
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: curl -sS -i --max-time 30 "${{ inputs.url }}" | head -c 3000

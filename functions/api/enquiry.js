@@ -22,6 +22,18 @@ export async function onRequestPost({ request, env }) {
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.SANITY_WRITE_TOKEN}` },
     body: JSON.stringify({ mutations: [{ create: doc }] })
   });
-  if (!r.ok) return json({ error: "Could not save" }, 502);
+  if (!r.ok) return json({ error: "Could not save", sanityStatus: r.status }, 502);
   return json({ ok: true });
+}
+
+// Health check: GET /api/enquiry shows whether the token is set and whether Sanity accepts it. Shows no secrets.
+export async function onRequestGet({ env }) {
+  const out = { tokenSet: !!env.SANITY_WRITE_TOKEN };
+  if (env.SANITY_WRITE_TOKEN) {
+    const r = await fetch(`https://${PROJECT_ID}.api.sanity.io/v2025-02-19/users/me`, { headers: { Authorization: `Bearer ${env.SANITY_WRITE_TOKEN}` } });
+    out.sanityStatus = r.status; try { const j = await r.json(); out.tokenUser = !!(j && j.id); } catch {}
+    const g = await fetch(`https://${PROJECT_ID}.api.sanity.io/v2025-02-19/data/query/${DATASET}?query=count(*[_type=="bookingEnquiry"])`, { headers: { Authorization: `Bearer ${env.SANITY_WRITE_TOKEN}` } });
+    out.readStatus = g.status; try { out.enquiries = (await g.json()).result; } catch {}
+  }
+  return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
