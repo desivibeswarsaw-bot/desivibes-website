@@ -2,7 +2,7 @@ import { defineConfig, buildLegacyTheme } from "sanity";
 import { structureTool } from "sanity/structure";
 import { schemaTypes } from "./schemas/index.js";
 
-export const projectId = "REPLACE_PROJECT_ID";
+export const projectId = "kkp3crlc";
 export const dataset = "production";
 
 // Black & Gold to match the website

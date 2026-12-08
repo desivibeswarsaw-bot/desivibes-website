@@ -1,7 +1,7 @@
 // Desi Vibes content layer: reads published content from Sanity (free plan) and sends form
 // enquiries to /api/enquiry (Cloudflare Pages Function). Same call shapes as the old Wix layer,
 // so app.js barely changed. Field names match the old Wix CMS.
-export const SANITY_PROJECT_ID = "REPLACE_PROJECT_ID";
+export const SANITY_PROJECT_ID = "kkp3crlc";
 export const SANITY_DATASET = "production";
 const API = `https://${SANITY_PROJECT_ID}.apicdn.sanity.io/v2025-02-19/data/query/${SANITY_DATASET}`;
 
