@@ -72,6 +72,33 @@ const SOCIAL_ICON = {
   youtube: '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>'
 };
 const socialIcon = (n) => { const k = String(n || "").toLowerCase().replace(/[^a-z]/g, ""); const d = SOCIAL_ICON[k]; return d ? `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${d}</svg>` : `<b>${esc(String(n || "?").slice(0, 1))}</b>`; };
+
+// Line icons: every symbol character is swapped for a crisp SVG, so phones never turn them into emoji.
+const SV = (d, fill) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
+const ICON = {
+  "↗": SV('<path d="M7 17 17 7M8 7h9v9"/>'), "→": SV('<path d="M5 12h14M13 6l6 6-6 6"/>'), "←": SV('<path d="M19 12H5M11 6l-6 6 6 6"/>'), "↓": SV('<path d="M12 5v14M6 13l6 6 6-6"/>'),
+  "✦": SV('<path d="M12 2.5c.5 4.6 2.9 7 9.5 9.5-6.6 2.5-9 4.9-9.5 9.5-.5-4.6-2.9-7-9.5-9.5 6.6-2.5 9-4.9 9.5-9.5z"/>', 1),
+  "✧": SV('<path d="M12 3c.5 4.2 2.6 6.3 8 9-5.4 2.7-7.5 4.8-8 9-.5-4.2-2.6-6.3-8-9 5.4-2.7 7.5-4.8 8-9z"/>'),
+  "◆": SV('<path d="M3 9.5V7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5zM14 6v12"/>'),
+  "☏": SV('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+  "✓": SV('<path d="m5 12.5 4.5 4.5L19 7.5"/>'), "⌖": SV('<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
+  "◎": SV('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'), "✉": SV('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>'),
+  "★": SV('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'), "◷": SV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  "♪": SV('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'), "♫": SV('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
+  "⚑": SV('<path d="M4 21V4h11l-1 4h6v9h-8l1-4H4"/>'), "☾": SV('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
+  "⚠": SV('<path d="M12 3 2 20h20L12 3zM12 10v4M12 17.5v.01"/>'), "♥": SV('<path d="M12 20s-8-4.9-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.1 12 20 12 20z"/>'),
+  "＋": SV('<path d="M12 5v14M5 12h14"/>'),
+};
+const ICON_RE = new RegExp(`[${Object.keys(ICON).join("")}]\\uFE0F?`, "g");
+const ICON_HAS = new RegExp(`[${Object.keys(ICON).join("")}]`);
+function iconize(base) {
+  if (!base || base.nodeType !== 1) return;
+  const w = document.createTreeWalker(base, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (ICON_HAS.test(n.nodeValue) && !n.parentNode.closest("script,style,textarea,title,option,svg,[data-noicon]") ? 1 : 2) });
+  const hits = []; while (w.nextNode()) hits.push(w.currentNode);
+  hits.forEach((n) => { const t = document.createElement("template"); t.innerHTML = n.nodeValue.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]).replace(ICON_RE, (c) => ICON[c[0]]); n.replaceWith(t.content); });
+}
+iconize(document.body);
+new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => (n.nodeType === 1 || n.nodeType === 3) && n.parentNode && iconize(n.nodeType === 3 ? n.parentNode : n)))).observe(document.body, { childList: true, subtree: true, characterData: false });
 socialLinks().then((l) => {
   fill("#social", `<div class="soc-icons">${l.map(([n, u]) => `<a class="soc soc-${esc(String(n).toLowerCase().replace(/[^a-z]/g, ""))}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)}" title="${esc(n)}">${socialIcon(n)}</a>`).join("")}</div>`);
   fill("#socialButtons", l.map(([n, u]) => `<a class="btn soc-btn soc-${esc(String(n).toLowerCase().replace(/[^a-z]/g, ""))}" target="_blank" rel="noopener" href="${esc(u)}">${socialIcon(n)}<span>${esc(n.toUpperCase())}</span></a>`).join(""));
@@ -113,7 +140,7 @@ async function fientaEvents() {
       _id: "f" + f.id, fientaId: f.id, source: "fienta", published: true,
       status: /sold/i.test(f.sale_status || "") ? "Sold out" : /cancel/i.test(f.event_status || "") ? "Cancelled" : /postpon/i.test(f.event_status || "") ? "Postponed" : "Scheduled",
       title: cleanTitle(f.title || "Desi Vibes event").main, tagline: cleanTitle(f.title || "").sub,
-      priceFrom: String(f.price_from_string || "").replace(/^From\s+/i, ""),
+      priceFrom: ((pf) => (/^(free|0([.,]0+)?(\s*\D{1,4})?)$/i.test(pf) ? "" : pf))(String(f.price_from_string || "").replace(/^From\s+/i, "").trim()),
       startDate: f.starts_at_utc || warsawIso(f.starts_at), endDate: f.ends_at_utc || warsawIso(f.ends_at),
       venue: f.venue || "", address: String(f.address || "").split(",").map((x) => x.trim()).filter((x) => x && !/^województwo/i.test(x)).join(", "), city: fientaCity(f.address), country: "Poland",
       description: f.description || "", ticketUrl: f.buy_tickets_url || f.url || "", fientaUrl: f.url || "", poster: f.image_url || ""
@@ -585,7 +612,7 @@ if (page === "faq") v6Faq();
 if (page === "privacy") v6Privacy();
 
 (function v6Global() {
-  if (!document.querySelector(".mbar")) document.body.insertAdjacentHTML("beforeend", `<nav class="mbar" aria-label="Quick actions"><a href="events.html"><span>✦</span>TICKETS</a><a href="${WA}" target="_blank" rel="noopener"><span>☏</span>WHATSAPP</a><a class="mbar-gold" href="contact.html"><span>◆</span>GET A QUOTE</a></nav>`);
+  if (!document.querySelector(".mbar")) document.body.insertAdjacentHTML("beforeend", `<nav class="mbar" aria-label="Quick actions"><a href="events.html"><span>◆</span>TICKETS</a><a href="${WA}" target="_blank" rel="noopener"><span>${socialIcon("whatsapp")}</span>WHATSAPP</a><a class="mbar-gold" href="contact.html"><span>✉</span>GET A QUOTE</a></nav>`);
   const fc = document.querySelectorAll(".footergrid > div");
   const last = fc[fc.length - 1];
   if (last && !last.querySelector('a[href="faq.html"]')) last.insertAdjacentHTML("beforeend", `<a href="faq.html">FAQ</a><a href="privacy.html">Privacy Policy</a>`);
@@ -710,7 +737,7 @@ function renderEventV11() {
     const sb = $("#shareBtn"); if (sb) sb.addEventListener("click", () => share(sb));
     // event-specific mobile bar
     const bar = document.querySelector(".mbar");
-    if (bar) { bar.classList.add("evx-mbar"); bar.innerHTML = `<a href="${esc(waMsg)}" target="_blank" rel="noopener"><span>☏</span>WHATSAPP</a><a href="#" id="mbShare"><span>↗</span>SHARE</a>${canBuy ? `<a class="mbar-gold" href="${esc(t)}" target="_blank" rel="noopener"><span>✦</span>BUY TICKETS</a>` : `<a class="mbar-gold" href="events.html"><span>✦</span>ALL EVENTS</a>`}`; const ms = $("#mbShare"); if (ms) ms.addEventListener("click", (x) => { x.preventDefault(); share(); }); }
+    if (bar) { bar.classList.add("evx-mbar"); bar.innerHTML = `<a href="${esc(waMsg)}" target="_blank" rel="noopener"><span>${socialIcon("whatsapp")}</span>WHATSAPP</a><a href="#" id="mbShare"><span>↗</span>SHARE</a>${canBuy ? `<a class="mbar-gold" href="${esc(t)}" target="_blank" rel="noopener"><span>◆</span>BUY TICKETS</a>` : `<a class="mbar-gold" href="events.html"><span>✦</span>ALL EVENTS</a>`}`; const ms = $("#mbShare"); if (ms) ms.addEventListener("click", (x) => { x.preventDefault(); share(); }); }
     // search engines
     const ld = { "@context": "https://schema.org", "@type": "Event", name: e.title, startDate: iso || undefined, endDate: e.endDate ? isoOf(e.endDate) : undefined, eventStatus: /cancel/i.test(st) ? "https://schema.org/EventCancelled" : /postpon/i.test(st) ? "https://schema.org/EventPostponed" : "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", location: { "@type": "Place", name: e.venue || e.city || "Poland", address: { "@type": "PostalAddress", streetAddress: e.address || undefined, addressLocality: e.city || "", addressCountry: e.country || "PL" } }, image: [pic(e.poster, 1200, 1200, PIC.party)], description: String(e.tagline || e.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300) || e.title, organizer: { "@type": "Organization", name: "Desi Vibes", url: location.origin }, performer: e.artists ? { "@type": "PerformingGroup", name: e.artists } : undefined, offers: t ? { "@type": "Offer", url: t, availability: /sold/i.test(st) ? "https://schema.org/SoldOut" : "https://schema.org/InStock" } : undefined };
     const sc = document.createElement("script"); sc.type = "application/ld+json"; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
