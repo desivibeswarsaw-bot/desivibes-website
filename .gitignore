@@ -3,3 +3,5 @@ site/admin/
 test/node_modules/
 test/shots/
 .env
+seed/additions.ndjson
+media-tmp/

@@ -1,0 +1,21 @@
+# Adds new items to Sanity (sponsors, extra gallery photos) from scripts/add-content.mjs.
+# Only adds what is missing; items already in the admin are never overwritten.
+name: Add content to Sanity
+on:
+  workflow_dispatch:
+jobs:
+  add:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: studio
+      - run: npm i --no-save sharp@0.34
+      - run: node scripts/add-content.mjs
+      - run: npx sanity dataset import ../seed/additions.ndjson production --missing
+        working-directory: studio
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}

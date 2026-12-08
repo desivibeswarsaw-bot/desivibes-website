@@ -809,6 +809,6 @@ async function renderSponsors() {
   if (!list.length) return;
   const one = list.map((x) => { const inner = `<img loading="lazy" src="${esc(x.logo.split("?")[0] + "?h=120&fit=max&auto=format")}" alt="${esc(x.title)}" title="${esc(x.title)}">`; return safeUrl(x.url) ? `<a class="sp-logo" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${inner}</a>` : `<span class="sp-logo">${inner}</span>`; }).join("");
   const reps = list.length < 6 ? 3 : 2;
-  box.innerHTML = `<section class="sp-strip"><div class="wrap sp-head"><span class="eyebrow">PROUDLY SUPPORTED BY</span></div><div class="sp-track" style="--sp-dur:${Math.max(20, list.length * 4)}s"><div class="sp-row">${one.repeat(reps)}</div><div class="sp-row" aria-hidden="true">${one.repeat(reps)}</div></div></section>`;
+  box.innerHTML = `<section class="sp-strip"><div class="wrap sp-head"><span class="eyebrow">PROUDLY SUPPORTED BY</span><h3>Our sponsors &amp; partners</h3></div><div class="sp-track" style="--sp-dur:${Math.max(20, list.length * 4)}s"><div class="sp-row">${one.repeat(reps)}</div><div class="sp-row" aria-hidden="true">${one.repeat(reps)}</div></div></section>`;
 }
 if (page === "index" || page === "about") renderSponsors();

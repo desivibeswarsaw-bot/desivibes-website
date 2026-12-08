@@ -608,3 +608,12 @@ body{background:radial-gradient(1200px 700px at 10% -10%,rgba(123,63,228,.10),tr
 .marquee .ic,.evx-hi .ic{width:.8em;height:.8em;vertical-align:-.05em;color:#e2bd5f}
 .evx-chip .ic,.evx-ic .ic{width:20px;height:20px}
 .plan-body li:before{content:"";top:.45em;width:10px;height:10px;background:#e2bd5f;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c.5 4.6 2.9 7 9.5 9.5-6.6 2.5-9 4.9-9.5 9.5-.5-4.6-2.9-7-9.5-9.5 6.6-2.5 9-4.9 9.5-9.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c.5 4.6 2.9 7 9.5 9.5-6.6 2.5-9 4.9-9.5 9.5-.5-4.6-2.9-7-9.5-9.5 6.6-2.5 9-4.9 9.5-9.5z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* v15 sponsor cards: full-colour logos on light cards, so any logo (dark, colour, JPG) looks clean */
+.sp-strip{padding:54px 0 58px;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.08),transparent 60%),#090807}
+.sp-head h3{font-family:inherit;margin:10px 0 0;font-size:clamp(22px,2.6vw,32px);letter-spacing:.04em;color:#f3ead8;font-weight:500}
+.sp-row{gap:22px;padding-right:22px}
+.sp-logo{height:104px;width:200px;justify-content:center;padding:14px 22px;border-radius:16px;background:linear-gradient(160deg,#fbf7ef,#efe6d3);border:1px solid rgba(212,175,55,.55);box-shadow:0 12px 30px -16px rgba(0,0,0,.9),inset 0 1px 0 #fff;transition:transform .35s,box-shadow .35s}
+.sp-logo img{max-height:76px;max-width:150px;filter:none;opacity:1}
+.sp-logo:hover{transform:translateY(-3px);box-shadow:0 18px 40px -16px rgba(212,175,55,.55),inset 0 1px 0 #fff}
+.sp-logo:hover img{transform:none}
+@media(max-width:600px){.sp-logo{height:84px;width:156px;padding:10px 16px}.sp-logo img{max-height:60px;max-width:120px}}

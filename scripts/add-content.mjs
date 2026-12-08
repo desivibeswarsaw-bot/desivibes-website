@@ -1,0 +1,26 @@
+// Builds seed/additions.ndjson: new sponsors (logos in media/sponsors) and extra Diwali Glowfest photos
+// (downloaded from Drive and resized). Imported with --missing, so items that already exist are left alone.
+import fs from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
+const root = process.cwd(); const tmp = path.join(root, "media-tmp"); await fs.mkdir(tmp, { recursive: true });
+const docs = [];
+
+const SPONSORS = [["coco-lounge", "Coco Lounge", "coco-lounge.png"], ["dj-viru", "DJ VIRU", "dj-viru.png"]];
+SPONSORS.forEach(([id, title, file], i) => docs.push({ _id: `sponsor-${id}`, _type: "sponsor", title, logo: { _type: "image", _sanityAsset: `image@file://${path.join(root, "media/sponsors", file)}` }, position: i + 1, hidden: false }));
+
+// Best extra Diwali photos, best first (numbers from the Drive file names).
+const PICKS = ["023","140","052","208","206","046","015","183","022","065","205","120","152","141","187","190","196","197","033","031","008","088","086","070","069","054","058","039","040","064","063","084","078","099","114","124","127","146","158","171","193","211","220","223","227","238","241","025","007","002","082","098"];
+const rows = Object.fromEntries((await fs.readFile("media/diwali-drive.tsv", "utf8")).trim().split("\n").map((l) => l.split("\t")).map(([id, t]) => [(t.match(/(\d+)\.jpg$/i) || [])[1], id]));
+const get = async (u) => { for (let t = 0; t < 4; t++) { try { const r = await fetch(u); if (r.ok) return Buffer.from(await r.arrayBuffer()); } catch {} await new Promise((r) => setTimeout(r, 2000 * (t + 1))); } throw new Error("download failed " + u); };
+let pos = 39;
+for (const n of PICKS) {
+  const id = rows[n]; if (!id) { console.log("missing", n); continue; }
+  const out = path.join(tmp, `diwali-glowfest-${n}.jpg`);
+  const b = await get(`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`);
+  await sharp(b).rotate().resize(2400, 2400, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 84, mozjpeg: true }).toFile(out);
+  docs.push({ _id: `gallery-diwali-glowfest-2026-${String(pos).padStart(2, "0")}`, _type: "galleryPhoto", image: { _type: "image", _sanityAsset: `image@file://${out}` }, title: `Diwali Glowfest 2026 – photo ${pos}`, altText: "Guests celebrating at Diwali Glowfest 2026, Desi Vibes Warsaw", pastEvent: { _type: "reference", _ref: "past-diwali-glowfest-2026" }, position: pos, hidden: false });
+  pos++;
+}
+await fs.writeFile("seed/additions.ndjson", docs.map((d) => JSON.stringify(d)).join("\n") + "\n");
+console.log("docs:", docs.length, "photos:", pos - 39);
