@@ -35,7 +35,7 @@ export default defineConfig({
   name: "desivibes",
   title: "Desi Vibes Admin",
   projectId, dataset,
-  basePath: "/admin",
+  basePath: process.env.SANITY_STUDIO_HOSTED === "1" ? "/" : "/admin",
   theme,
   plugins: [structureTool({
     title: "Content",
