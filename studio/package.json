@@ -1,0 +1,15 @@
+{
+  "name": "desivibes-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "sanity build ../site/admin -y",
+    "dev": "sanity dev"
+  },
+  "dependencies": {
+    "sanity": "^6.27.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "styled-components": "^6.1.18"
+  }
+}
