@@ -11,13 +11,13 @@ permissions:
   contents: write
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm i --no-save playwright@1.57.0 && npx playwright install --with-deps chromium
+      - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
       - run: node scripts/site-check.mjs "${{ inputs.url }}"
       - name: Save screenshots to the screenshots branch
         if: always()
