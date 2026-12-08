@@ -1,0 +1,30 @@
+# Fetches sponsor logos (MEGA) and event photos (Drive), makes contact sheets, saves them to the "media" branch.
+name: Media fetch
+on:
+  workflow_dispatch:
+    inputs:
+      mega:
+        description: "MEGA folder link with sponsor logos"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save sharp@0.34 megajs@1
+      - run: node scripts/media-fetch.mjs
+        env:
+          MEGA_URL: ${{ inputs.mega }}
+      - name: Save to the media branch
+        if: always()
+        run: |
+          cd media-out
+          git init -q -b media
+          git -c user.name=media -c user.email=media@users.noreply.github.com add -A
+          git -c user.name=media -c user.email=media@users.noreply.github.com commit -qm "Media $(date -u +%F_%H%M)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" media
