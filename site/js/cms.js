@@ -16,6 +16,8 @@ const TYPES = {
   Packages: { type: "eventPackage", img: ["heroImage"], rich: ["inclusions", "addOns"] },
   SocialLinks: { type: "socialLink" },
   InstagramPosts: { type: "instagramPost" },
+  Sponsors: { type: "sponsor", img: ["logo"] },
+  Testimonials: { type: "testimonial", img: ["photo"] },
   BookingEnquiries: { type: "bookingEnquiry" }
 };
 const FIELD = /^[A-Za-z]\w*$/;

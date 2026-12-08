@@ -199,4 +199,31 @@ export const instagramPost = defineType({
   preview: { select: { title: "title", subtitle: "url" }, prepare: ({ title, subtitle }) => ({ title: title || "Instagram post", subtitle }) }
 });
 
-export const schemaTypes = [upcomingEvent, pastEvent, galleryPhoto, artist, supplier, serviceCategory, eventPackage, instagramPost, socialLink, bookingEnquiry];
+export const sponsor = defineType({
+  name: "sponsor", title: "Sponsors & partners", type: "document",
+  description: "Logos scroll across the homepage and About page.",
+  fields: [
+    defineField({ name: "title", title: "Sponsor name", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "logo", title: "Logo (PNG with transparent background is best)", type: "image", validation: (r) => r.required() }),
+    defineField({ name: "url", title: "Website or Instagram (optional)", type: "url" }),
+    position, hidden
+  ],
+  orderings: [{ title: "Order", name: "pos", by: [{ field: "position", direction: "asc" }] }],
+  preview: { select: { title: "title", subtitle: "url", media: "logo" } }
+});
+
+export const testimonial = defineType({
+  name: "testimonial", title: "Guest reviews", type: "document",
+  description: "Real words from guests (from Instagram comments, Google or Facebook reviews). Shown on the About page.",
+  fields: [
+    defineField({ name: "quote", title: "What they said", type: "text", rows: 3, validation: (r) => r.required().max(320) }),
+    defineField({ name: "title", title: "Name (e.g. Priya S.)", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "event", title: "Event (optional)", type: "string" }),
+    defineField({ name: "photo", title: "Photo (optional)", type: "image", options: { hotspot: true } }),
+    position, hidden
+  ],
+  orderings: [{ title: "Order", name: "pos", by: [{ field: "position", direction: "asc" }] }],
+  preview: { select: { title: "title", subtitle: "quote", media: "photo" } }
+});
+
+export const schemaTypes = [upcomingEvent, pastEvent, galleryPhoto, artist, supplier, serviceCategory, eventPackage, sponsor, testimonial, instagramPost, socialLink, bookingEnquiry];

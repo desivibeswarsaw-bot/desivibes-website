@@ -321,7 +321,46 @@ if (page === "gallery") {
 }
 
 if (page === "about") {
-  app.innerHTML = head("THE STORY BEHIND THE SOUND", "ABOUT DESI VIBES", "The Desi experience in Poland.", PIC.home) + `<section class="section wrap feature">${img("", 0, 0, PIC.real2, "Desi Vibes event")}<div><span class="eyebrow">DESI VIBES IN POLAND</span><h2>MUSIC, CULTURE & <em style="color:var(--gold);font-style:normal">CONNECTION.</em></h2><p>Desi Vibes Warsaw brings the colour, music and energy of South Asia to the heart of Poland. We create nights where Bollywood hits, Punjabi beats and live entertainment bring people together on one dance floor.</p><p>From club parties and stand-up comedy to concerts, cultural events and private celebrations, every event is planned with care. Alongside our own events, we are growing a network of artists, production teams and hospitality partners for weddings, corporate galas and private events.</p><a class="btn gold" href="contact.html">GET IN TOUCH ↗</a></div></section>` + cta();
+  app.innerHTML = head("OUR STORY", "MORE THAN A <em style=\"color:var(--gold);font-style:normal\">PARTY.</em>", "We are the people who missed home, so we built one on a Warsaw dance floor.", PIC.home) + `
+  <section class="section wrap ab-story">
+    <div class="ab-story-copy rv"><span class="eyebrow">HOW IT STARTED</span><h2>IT BEGAN WITH ONE <em>FRIDAY NIGHT.</em></h2>
+      <p class="ab-lead">December 2023. A small lounge in Warsaw, a few speakers, a playlist full of songs we grew up with, and a room full of people who had never met.</p>
+      <p>By midnight, nobody was a stranger. Someone's mum's favourite Bollywood song came on and the whole room sang it. A Polish guest learned his first bhangra step from a student who had landed in Poland two weeks earlier. That night we understood what we were really doing: not running a party, but giving people a piece of home.</p>
+      <p>Since then Desi Vibes has filled clubs across Warsaw, from Tygmont to CHILLIN, Bollywood Lounge to Jednorożec. Diwali glow parties, masquerade New Years, Holi-style colour nights, Easter after-dark. Every one of them built by a small team that still checks every song, every light and every ticket by hand.</p>
+    </div>
+    <figure class="ab-photo rv">${img("", 0, 0, PIC.real2, "Desi Vibes guests dancing in Warsaw")}<figcaption>Diwali Glowfest 2026 · Jednorożec Music Club</figcaption></figure>
+  </section>
+  <section class="ab-stats"><div class="wrap ab-stats-in" id="abStats"></div></section>
+  <section class="section wrap ab-vision">
+    <span class="eyebrow">OUR VISION</span>
+    <blockquote class="ab-quote rv">“Wherever you are from, for one night you should feel like you belong.”</blockquote>
+    <p class="ab-vision-text rv">We want Desi Vibes to be the place in Poland where South Asian culture is celebrated loudly and proudly, and where everyone is invited in: Indians, Pakistanis, Nepalis, Sri Lankans, Bangladeshis, Poles and friends from every corner of the world. Big festivals, intimate lounge nights, live artists, real hospitality. A community you can count on, not just an event you go to once.</p>
+  </section>
+  <section class="section ab-why"><div class="wrap">${section("WHY DESI VIBES", "WHAT MAKES A NIGHT <em>OURS.</em>", "Four promises we make every time the lights go down.")}
+    <div class="ab-why-grid">${[
+      ["♫", "Music that feels like home", "Bollywood, Punjabi, Bhangra and the hits you only hear at weddings back home, mixed with Afro, House and Top 40 by DJs who read the room. Our resident DJ VIRU has been doing it for more than 14 years."],
+      ["✦", "Everyone is welcome", "First week in Poland or tenth year here, Desi or not, alone or with twenty friends. Our dance floor is where the Indian, Polish and international communities meet."],
+      ["◈", "Every night has a story", "Neon glow, masquerade masks, Diwali lights, red-and-black Valentine's. We theme, decorate and plan each night so it feels like an occasion, not just another Friday."],
+      ["✓", "Easy, safe and honest", "Tickets on Fienta with a QR code in your inbox, clear prices, trusted venues and a team you can message on WhatsApp before, during and after the night."]
+    ].map(([ic, t, d], i) => `<article class="ab-why-card rv" style="--d:${i * 90}ms"><span class="ab-ic">${ic}</span><h3>${t}</h3><p>${d}</p></article>`).join("")}</div></div></section>
+  <section class="section wrap ab-reviews hidden" id="abReviews"></section>
+  <section class="section wrap ab-venues"><span class="eyebrow">WHERE WE HAVE DANCED</span><div class="ab-venue-list" id="abVenues"></div></section>
+  <div id="sponsorStrip"></div>
+  <section class="section wrap ab-team rv"><div class="ab-team-in"><div><span class="eyebrow">THE PEOPLE BEHIND IT</span><h2>A SMALL TEAM WITH <em>BIG NIGHTS.</em></h2><p>Organisers, DJs, photographers, dancers, hosts and friends who give up their weekends so yours are unforgettable. Want to be part of it as an artist, sponsor or volunteer?</p><div class="inline-links"><a class="btn gold" href="partner.html">WORK WITH US ↗</a><a class="btn" href="events.html">SEE UPCOMING EVENTS ↗</a></div></div></div></section>` + cta();
+  Promise.all([loadPast(200), loadArtists(100)]).then(([past, artists]) => {
+    const p = past || [];
+    const venues = [...new Set(p.map((g) => String(g.venue || "").split(/\s+-\s+|,/)[0].trim()).filter(Boolean))];
+    const first = p.map((g) => g.eventDate).filter(Boolean).sort()[0];
+    const years = first ? Math.max(1, new Date().getFullYear() - Number(first.slice(0, 4))) : 0;
+    const stats = [[p.length ? p.length + "+" : "15+", "NIGHTS HOSTED"], [venues.length || 7, "WARSAW VENUES"], [first ? first.slice(0, 4) : "2023", "DANCING SINCE"], [(artists || []).length ? (artists || []).length + "+" : "2+", "RESIDENT ARTISTS"]];
+    fill("#abStats", stats.map(([n, l]) => `<div class="ab-stat"><b>${esc(n)}</b><span>${l}</span></div>`).join(""));
+    fill("#abVenues", venues.map((v) => `<span>${esc(v)}</span>`).join(""));
+  });
+  q("Testimonials", { filters: [PUB], sort: [{ field: "position", direction: "asc" }], limit: 9 }).then((t) => {
+    if (!t || !t.length) return;
+    const el = $("#abReviews"); el.classList.remove("hidden");
+    el.innerHTML = section("GUEST LOVE", "IN THEIR <em>WORDS.</em>", "") + `<div class="ab-review-grid">${t.map((r) => `<figure class="ab-review rv"><blockquote>“${esc(r.quote)}”</blockquote><figcaption>${r.photo ? `<img src="${esc(pic(r.photo, 120, 120))}" alt="">` : ""}<span><b>${esc(r.title)}</b>${r.event ? `<small>${esc(r.event)}</small>` : ""}</span></figcaption></figure>`).join("")}</div>`;
+  });
 }
 
 // Enquiry and partner forms → private BookingEnquiries collection
@@ -733,3 +772,16 @@ async function renderIgFeed() {
   box.innerHTML = head + `<div class="ig-grid">${tiles.map((g) => `<a class="ig-tile" href="${IG_URL}" target="_blank" rel="noopener" aria-label="${esc(cleanTitle(g.title).main)} on Instagram"><img loading="lazy" src="${esc(pic(g.coverImage, 600, 600))}" alt="${esc(cleanTitle(g.title).main)} poster"><span class="ig-over"><span class="ig-ic" aria-hidden="true"></span><b>${esc(cleanTitle(g.title).main)}</b></span></a>`).join("")}</div>`;
 }
 if (page === "index") renderIgFeed();
+
+// ===== Sponsors strip (scrolls right to left). Shown on the homepage and About page when sponsors exist. =====
+async function renderSponsors() {
+  let box = $("#sponsorStrip");
+  if (!box && page === "index") { const soc = document.querySelector(".social-section"); if (soc) { box = document.createElement("div"); box.id = "sponsorStrip"; soc.before(box); } }
+  if (!box) return;
+  const list = ((await q("Sponsors", { filters: [PUB], sort: [{ field: "position", direction: "asc" }], limit: 60 })) || []).filter((x) => x.logo);
+  if (!list.length) return;
+  const one = list.map((x) => { const inner = `<img loading="lazy" src="${esc(x.logo.split("?")[0] + "?h=120&fit=max&auto=format")}" alt="${esc(x.title)}" title="${esc(x.title)}">`; return safeUrl(x.url) ? `<a class="sp-logo" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${inner}</a>` : `<span class="sp-logo">${inner}</span>`; }).join("");
+  const reps = list.length < 6 ? 3 : 2;
+  box.innerHTML = `<section class="sp-strip"><div class="wrap sp-head"><span class="eyebrow">PROUDLY SUPPORTED BY</span></div><div class="sp-track" style="--sp-dur:${Math.max(20, list.length * 4)}s"><div class="sp-row">${one.repeat(reps)}</div><div class="sp-row" aria-hidden="true">${one.repeat(reps)}</div></div></section>`;
+}
+if (page === "index" || page === "about") renderSponsors();
