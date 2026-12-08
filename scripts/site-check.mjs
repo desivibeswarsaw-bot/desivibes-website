@@ -24,6 +24,13 @@ for (const mobile of [false, true]) {
     const miss = must.filter((s) => !text.includes(s.toLowerCase()));
     const failed = text.includes("content could not be loaded");
     report.push({ page: p, mobile, ok: !miss.length && !failed && !errs.length, miss, failed, errs: errs.slice(0, 4) });
+    if (p === "index.html") {
+      await page.evaluate(() => document.querySelector("#igFeed")?.scrollIntoView()); await page.waitForTimeout(2500);
+      const ig = await page.evaluate(() => [...document.querySelectorAll("#igFeed img")].map((i) => i.naturalWidth > 0));
+      console.log((mobile ? "[mobile] " : "") + "instagram wall images loaded: " + ig.filter(Boolean).length + "/" + ig.length);
+      const el = await page.$("#igFeed"); if (el) await el.screenshot({ path: `shots/${mobile ? "m" : "d"}-instagram-wall.png` });
+      await page.evaluate(() => window.scrollTo(0, 0));
+    }
     const name = (mobile ? "m-" : "d-") + p.replace(/[^\w]+/g, "_");
     await page.screenshot({ path: `shots/${name}.png`, fullPage: !mobile && ["index.html", "events.html"].includes(p) ? false : false });
     if (!mobile && ["index.html", "events.html", "event.html?id=f221681", "gallery.html?id=past-diwali-glowfest-2026"].includes(p)) await page.screenshot({ path: `shots/${name}-full.png`, fullPage: true });
