@@ -528,3 +528,24 @@ body{background:radial-gradient(1200px 700px at 10% -10%,rgba(123,63,228,.10),tr
 .ig-embeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 @media(max-width:900px){.ig-grid{grid-template-columns:repeat(3,1fr)}.ig-embeds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ig-grid{grid-template-columns:repeat(2,1fr)}.ig-embeds{grid-template-columns:1fr}.ig-head{flex-direction:column;align-items:flex-start}}
+/* Social brand icons (v14) */
+.social-links{display:block}
+.soc-icons{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.social-links a.soc,.soc{width:46px;height:46px;margin:0;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#f3d27a;border:1px solid rgba(212,175,55,.55);background:radial-gradient(circle at 30% 25%,rgba(243,210,122,.16),rgba(0,0,0,.2));transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.soc svg,.soc-btn svg{width:20px;height:20px}
+.soc:hover{transform:translateY(-3px);color:#fff;border-color:transparent}
+.soc-instagram:hover{background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7);box-shadow:0 10px 24px -8px rgba(238,42,123,.7)}
+.soc-facebook:hover{background:#1877f2;box-shadow:0 10px 24px -8px rgba(24,119,242,.7)}
+.soc-whatsapp:hover{background:#25d366;box-shadow:0 10px 24px -8px rgba(37,211,102,.7)}
+.soc-tiktok:hover{background:#000;box-shadow:-3px 0 0 #25f4ee,3px 0 0 #fe2c55,0 10px 24px -8px rgba(254,44,85,.6)}
+.soc-youtube:hover{background:#ff0000;box-shadow:0 10px 24px -8px rgba(255,0,0,.6)}
+.soc-btn{gap:10px}
+.soc-btn.soc-instagram:hover{background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7);border-color:transparent;color:#fff}
+.soc-btn.soc-facebook:hover{background:#1877f2;border-color:#1877f2;color:#fff}
+.soc-btn.soc-whatsapp:hover{background:#25d366;border-color:#25d366;color:#fff}
+.soc-btn.soc-tiktok:hover{background:#000;border-color:#fe2c55;color:#fff}
+.soc-btn.soc-youtube:hover{background:#ff0000;border-color:#ff0000;color:#fff}
+/* Footer polish */
+.footer{background:radial-gradient(900px 300px at 15% 0%,rgba(212,175,55,.08),transparent 70%),radial-gradient(700px 300px at 90% 100%,rgba(123,63,228,.08),transparent 70%),#080707;border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(243,210,122,.6),transparent) 1}
+.footer h4{letter-spacing:.24em}
+.footer a:not(.soc):hover{color:#f3d27a;padding-left:4px;transition:padding .2s,color .2s}

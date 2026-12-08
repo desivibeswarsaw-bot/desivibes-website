@@ -29,6 +29,8 @@ for (const mobile of [false, true]) {
       const ig = await page.evaluate(() => [...document.querySelectorAll("#igFeed img")].map((i) => i.naturalWidth > 0));
       console.log((mobile ? "[mobile] " : "") + "instagram wall images loaded: " + ig.filter(Boolean).length + "/" + ig.length);
       const el = await page.$("#igFeed"); if (el) await el.screenshot({ path: `shots/${mobile ? "m" : "d"}-instagram-wall.png` });
+      const ft = await page.$("footer"); if (ft) await ft.screenshot({ path: `shots/${mobile ? "m" : "d"}-footer.png` });
+      const sc = await page.$(".social-showcase"); if (sc) { await sc.scrollIntoViewIfNeeded(); await page.waitForTimeout(1200); await sc.screenshot({ path: `shots/${mobile ? "m" : "d"}-social.png` }); }
       await page.evaluate(() => window.scrollTo(0, 0));
     }
     const name = (mobile ? "m-" : "d-") + p.replace(/[^\w]+/g, "_");

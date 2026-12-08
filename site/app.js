@@ -63,9 +63,18 @@ async function socialLinks() {
   socialCache = list.length ? list : FALLBACK_SOCIAL;
   return socialCache;
 }
+// Brand icons (simple single-colour SVG paths)
+const SOCIAL_ICON = {
+  instagram: '<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.5a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6zm0 10.4a4.1 4.1 0 1 1 0-8.2 4.1 4.1 0 0 1 0 8.2zm6.5-11.9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
+  facebook: '<path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/>',
+  whatsapp: '<path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/>',
+  tiktok: '<path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2-2.8V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.7 7.7 0 0 0 4.5 1.4V6.7a4.6 4.6 0 0 1-4.5-4.7z"/>',
+  youtube: '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>'
+};
+const socialIcon = (n) => { const k = String(n || "").toLowerCase().replace(/[^a-z]/g, ""); const d = SOCIAL_ICON[k]; return d ? `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${d}</svg>` : `<b>${esc(String(n || "?").slice(0, 1))}</b>`; };
 socialLinks().then((l) => {
-  fill("#social", l.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n.toUpperCase())} ↗</a>`).join(""));
-  fill("#socialButtons", l.map(([n, u]) => `<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${esc(n.toUpperCase())} ↗</a>`).join(""));
+  fill("#social", `<div class="soc-icons">${l.map(([n, u]) => `<a class="soc soc-${esc(String(n).toLowerCase().replace(/[^a-z]/g, ""))}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)}" title="${esc(n)}">${socialIcon(n)}</a>`).join("")}</div>`);
+  fill("#socialButtons", l.map(([n, u]) => `<a class="btn soc-btn soc-${esc(String(n).toLowerCase().replace(/[^a-z]/g, ""))}" target="_blank" rel="noopener" href="${esc(u)}">${socialIcon(n)}<span>${esc(n.toUpperCase())}</span></a>`).join(""));
 });
 
 // Shared blocks
