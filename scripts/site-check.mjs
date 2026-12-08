@@ -5,7 +5,7 @@ const base = (process.argv[2] || "https://desivibes.pages.dev").replace(/\/$/, "
 mkdirSync("shots", { recursive: true });
 const pages = [
   ["index.html", ["DESI VIBES"]], ["events.html", ["DIWALI GLOWFEST 2026"]], ["event.html?id=f221681", []], ["gallery.html", ["DIWALI GLOWFEST"]],
-  ["gallery.html?id=past-diwali-glowfest-2026", ["38 PHOTOS"]], ["artists.html", ["DJ VIRU"]], ["artist.html?id=artist-dj-viru", ["Why book DJ VIRU"]],
+  ["gallery.html?id=past-diwali-glowfest-2026", ["PHOTOS"]], ["artists.html", ["DJ VIRU"]], ["artist.html?id=artist-dj-viru", ["Why book DJ VIRU"]],
   ["services.html", ["Sound & Lighting"]], ["service.html?category=sound", ["Sound & Lighting"]], ["packages.html", ["Wedding Entertainment"]],
   ["contact.html", []], ["about.html", []], ["faq.html", []], ["partner.html", []], ["admin/", []]
 ];
