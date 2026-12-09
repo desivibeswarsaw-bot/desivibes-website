@@ -4,20 +4,20 @@
 import { queryItems, getItemById, insertItem, imgSrc } from "/js/cms.js";
 
 const PIC = {
-  home: "https://static.wixstatic.com/media/b140ba_7a85981f409a48f5a5ec1a2a9367298a~mv2.jpg/v1/fill/w_1920,h_1080,al_c,q_85/b140ba_7a85981f409a48f5a5ec1a2a9367298a~mv2.jpg",
-  real2: "https://static.wixstatic.com/media/b140ba_d7956d464bbb496e9ebf2767c932c670~mv2.jpg/v1/fill/w_1400,h_900,al_c,q_85/b140ba_d7956d464bbb496e9ebf2767c932c670~mv2.jpg",
-  concert: "https://static.wixstatic.com/media/b140ba_687f5d8130944d95afa7db493d4ad1e6~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85/b140ba_687f5d8130944d95afa7db493d4ad1e6~mv2.jpg",
+  home: "/img/7a85981f40-4554e9.jpg",
+  real2: "/img/d7956d464b-b8d9b1.jpg",
+  concert: "/img/687f5d8130-821ea1.jpg",
   dj: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1200&q=80",
   wedding: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1100&q=80",
   camera: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1100&q=80",
   bar: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1100&q=80",
-  crowd: "https://static.wixstatic.com/media/b140ba_2d4fcb88320243f5953bd56308286cf7~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85/b140ba_2d4fcb88320243f5953bd56308286cf7~mv2.jpg",
+  crowd: "/img/2d4fcb8832-88d119.jpg",
   sound: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1000&q=80",
-  lights: "https://static.wixstatic.com/media/b140ba_4785dfaa0b2b43a7930dd9c2009f54a2~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85/b140ba_4785dfaa0b2b43a7930dd9c2009f54a2~mv2.jpg",
-  party: "https://static.wixstatic.com/media/b140ba_be0e983814a04e38afcb5212f04743d5~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85/b140ba_be0e983814a04e38afcb5212f04743d5~mv2.jpg",
+  lights: "/img/4785dfaa0b-2f5ad9.jpg",
+  party: "/img/be0e983814-013dd3.jpg",
   food: "https://images.unsplash.com/photo-1555244162-803834f70033?w=1000&q=80"
 };
-const LOGO = "https://static.wixstatic.com/media/b140ba_f0601a797b044ffb93f1f1f570fd8547~mv2.png";
+const LOGO = "/img/f0601a797b-c3fcb0.png";
 const PHONE = "+48 579 310 771", WA = "https://wa.me/48579310771", EMAIL = "desivibes.warsaw@gmail.com";
 // WhatsApp is switched off for now (owner's request). Set SHOW_WA = true to bring the number back everywhere.
 const SHOW_WA = false;
@@ -270,7 +270,7 @@ if (page === "index") {
   document.body.classList.add("home");
   const heroMedia = HERO_VIDEO ? `<video class="hero-video" autoplay muted loop playsinline poster="${PIC.home}"><source src="${HERO_VIDEO}" type="video/mp4"></video>` : "";
   const words = "✦ BOLLYWOOD NIGHTS ✦ PUNJABI BEATS ✦ DESI CLUB NIGHTS ✦ LIVE DHOL ✦ DIWALI ✦ HOLI ✦ NEW YEAR'S EVE ✦ INTERNATIONAL MIX ";
-  app.innerHTML = `<section class="hero hero5 has-collage" style="--hero-image:url('${PIC.home}')">${heroMedia}<div class="hero-light"></div><div class="hero-collage" aria-hidden="true"><figure class="hc hc1"><img src="https://static.wixstatic.com/media/b140ba_5cd8332531604ed5a97c19100c819672~mv2.jpg/v1/fill/w_960,h_640,al_c,q_85/b140ba_5cd8332531604ed5a97c19100c819672~mv2.jpg" alt=""></figure><figure class="hc hc2"><img src="https://static.wixstatic.com/media/b140ba_382e0205fc87451bbbc35db14cdaa6b6~mv2.jpg/v1/fill/w_900,h_506,al_c,q_85/b140ba_382e0205fc87451bbbc35db14cdaa6b6~mv2.jpg" alt=""></figure><span class="hc-tag">DIWALI GLOWFEST 2026 · WARSAW</span></div><div class="wrap"><div class="eyebrow">DESI CLUB NIGHTS · WARSAW · POLAND</div><h1>FEEL THE <em>VIBES</em><br>IN POLAND</h1><p>Bollywood, Punjabi and international Desi nights in Warsaw that people talk about for months. One dance floor, one community, one vibe.</p><div class="cta"><a class="btn gold" href="events.html">UPCOMING EVENTS ↗</a><a class="btn" href="events.html#past">PAST EVENTS ↗</a></div><div id="nextEvent"></div></div><a class="scroll-cue" href="#events" aria-label="Scroll to events"><span></span></a></section>
+  app.innerHTML = `<section class="hero hero5 has-collage" style="--hero-image:url('${PIC.home}')">${heroMedia}<div class="hero-light"></div><div class="hero-collage" aria-hidden="true"><figure class="hc hc1"><img src="/img/5cd8332531-4edde2.jpg" alt=""></figure><figure class="hc hc2"><img src="/img/382e0205fc-255d91.jpg" alt=""></figure><span class="hc-tag">DIWALI GLOWFEST 2026 · WARSAW</span></div><div class="wrap"><div class="eyebrow">DESI CLUB NIGHTS · WARSAW · POLAND</div><h1>FEEL THE <em>VIBES</em><br>IN POLAND</h1><p>Bollywood, Punjabi and international Desi nights in Warsaw that people talk about for months. One dance floor, one community, one vibe.</p><div class="cta"><a class="btn gold" href="events.html">UPCOMING EVENTS ↗</a><a class="btn" href="events.html#past">PAST EVENTS ↗</a></div><div id="nextEvent"></div></div><a class="scroll-cue" href="#events" aria-label="Scroll to events"><span></span></a></section>
   <div class="marquee"><div class="marquee-track"><span>${words}</span><span aria-hidden="true">${words}</span></div></div>
   <section class="section wrap" id="events">${section("DESI VIBES CALENDAR", "UPCOMING <em>EVENTS</em>", "Our next nights, with official ticket links.")}<div id="homeEvents">${loading("Loading events…")}</div></section>
   <section class="home-stats rv"><div class="wrap"><div><b id="statEvents">15+</b><span>DESI VIBES NIGHTS</span></div><div><b>2023</b><span>BRINGING THE VIBE SINCE</span></div><div><b>WARSAW</b><span>OUR HOME</span></div></div></section>
