@@ -658,3 +658,9 @@ body{background:radial-gradient(1200px 700px at 10% -10%,rgba(123,63,228,.10),tr
 .sp-logo img{max-height:84px;max-width:170px}
 .sp-cta{text-align:center;margin-top:38px}
 @media(max-width:600px){.sp-strip{padding:60px 0}.sp-logo{height:90px;width:168px}.sp-logo img{max-height:64px;max-width:130px}}
+/* calendar menu */
+.cal-menu{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:20;display:flex;flex-direction:column;background:#0d0b08;border:1px solid rgba(212,175,55,.6);box-shadow:0 24px 50px -18px #000}
+.cal-menu[hidden]{display:none}
+.cal-menu a,.cal-menu button{all:unset;cursor:pointer;padding:14px 18px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f3ead8;border-bottom:1px solid rgba(212,175,55,.18)}
+.cal-menu>*:last-child{border-bottom:0}
+.cal-menu a:hover,.cal-menu button:hover{background:linear-gradient(90deg,rgba(212,175,55,.22),transparent);color:#f3d27a}

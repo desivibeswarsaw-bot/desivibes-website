@@ -745,7 +745,27 @@ function renderEventV11() {
     fill("#eventDetail", `<div class="wrap evx-grid"><div class="evx-main">${main}</div>${side}</div>${vibe}${map}${final}`);
     // tools
     const ib = $("#icsBtn");
-    if (ib) ib.addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([icsFor(e)], { type: "text/calendar" })); a.download = (e.slug || "desi-vibes-event") + ".ics"; a.click(); });
+    if (ib) {
+      // Calendar menu: Google / Apple (iPhone, Mac) / Outlook. Opens the calendar directly instead of only downloading a file.
+      const st = new Date(isoOf(e.startDate)); const en = e.endDate ? new Date(isoOf(e.endDate)) : new Date(st.getTime() + 5 * 3600e3);
+      const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const where = [e.venue, e.address || e.city].filter(Boolean).join(", ");
+      const g = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(e.title) + "&dates=" + z(st) + "/" + z(en) + "&location=" + encodeURIComponent(where) + "&details=" + encodeURIComponent((e.tagline ? e.tagline + "\n" : "") + location.href);
+      const o = "https://outlook.live.com/calendar/0/action/compose?rru=addevent&subject=" + encodeURIComponent(e.title) + "&startdt=" + encodeURIComponent(st.toISOString()) + "&enddt=" + encodeURIComponent(en.toISOString()) + "&location=" + encodeURIComponent(where) + "&body=" + encodeURIComponent(location.href);
+      const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+      const items = [["google", "Google Calendar", g], ["apple", "Apple Calendar (iPhone, Mac)", ""], ["outlook", "Outlook", o]];
+      if (apple) items.unshift(items.splice(1, 1)[0]);
+      const menu = document.createElement("div"); menu.className = "cal-menu"; menu.hidden = true;
+      menu.innerHTML = items.map(([k, label, href]) => href ? `<a target="_blank" rel="noopener" href="${esc(href)}" data-k="${k}">${label}</a>` : `<button type="button" data-k="${k}">${label}</button>`).join("");
+      ib.parentNode.style.position = "relative"; ib.after(menu);
+      ib.addEventListener("click", (ev) => { ev.stopPropagation(); menu.hidden = !menu.hidden; });
+      menu.addEventListener("click", (ev) => {
+        const b = ev.target.closest("[data-k]"); if (!b) return;
+        if (b.dataset.k === "apple") { const a = document.createElement("a"); a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(icsFor(e)); a.download = (e.slug || "desi-vibes-event") + ".ics"; document.body.appendChild(a); a.click(); a.remove(); }
+        menu.hidden = true;
+      });
+      document.addEventListener("click", () => { menu.hidden = true; });
+    }
     const share = async (btn) => { try { if (navigator.share) { await navigator.share({ title: e.title, text: e.title + " · Desi Vibes", url: location.href }); return; } await navigator.clipboard.writeText(location.href); if (btn) btn.textContent = "✓ LINK COPIED"; } catch (x) {} };
     const sb = $("#shareBtn"); if (sb) sb.addEventListener("click", () => share(sb));
     // event-specific mobile bar
