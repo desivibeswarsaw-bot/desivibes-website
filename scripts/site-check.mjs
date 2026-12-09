@@ -6,7 +6,8 @@ mkdirSync("shots", { recursive: true });
 const pages = [
   ["index.html", ["DESI VIBES"]], ["events.html", ["DIWALI GLOWFEST 2026"]], ["event.html?id=f221681", []], ["gallery.html", ["DIWALI GLOWFEST"]],
   ["gallery.html?id=past-diwali-glowfest-2026", ["PHOTOS"]], ["artists.html", ["DJ VIRU"]], ["artist.html?id=artist-dj-viru", ["Why book DJ VIRU"]],
-  ["services.html", ["Sound & Lighting"]], ["service.html?category=sound", ["Sound & Lighting"]], ["packages.html", ["Wedding Entertainment"]],
+  ["services.html", ["Sound Systems", "Live Indian Dhol"]], ["service.html?category=sound", ["L-Acoustics"]], ["service.html?category=dj", ["DJ Manali"]],
+  ["service.html?category=wedding", ["16,500 PLN"]], ["artist.html?id=artist-dj-manali", ["DJ Manali"]], ["packages.html", ["Premium Wedding", "18,000 PLN"]],
   ["contact.html", []], ["about.html", []], ["faq.html", []], ["partner.html", []], ["admin/", []]
 ];
 const browser = await chromium.launch();
@@ -14,7 +15,7 @@ const report = [];
 for (const mobile of [false, true]) {
   const ctx = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } });
   for (const [p, must] of pages) {
-    if (mobile && !["index.html", "events.html", "event.html?id=f221681", "gallery.html?id=past-diwali-glowfest-2026", "artist.html?id=artist-dj-viru", "admin/"].includes(p)) continue;
+    if (mobile && !["index.html", "services.html", "service.html?category=dj", "packages.html", "admin/"].includes(p)) continue;
     const page = await ctx.newPage(); const errs = [];
     page.on("pageerror", (e) => errs.push(e.message));
     page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
@@ -36,7 +37,7 @@ for (const mobile of [false, true]) {
     }
     const name = (mobile ? "m-" : "d-") + p.replace(/[^\w]+/g, "_");
     await page.screenshot({ path: `shots/${name}.png`, fullPage: !mobile && ["index.html", "events.html"].includes(p) ? false : false });
-    if (!mobile && ["index.html", "events.html", "event.html?id=f221681", "gallery.html?id=past-diwali-glowfest-2026", "about.html"].includes(p)) await page.screenshot({ path: `shots/${name}-full.png`, fullPage: true });
+    if (!mobile && ["index.html", "events.html", "event.html?id=f221681", "services.html", "packages.html", "service.html?category=dj", "service.html?category=wedding"].includes(p) || (mobile && p === "packages.html")) await page.screenshot({ path: `shots/${name}-full.png`, fullPage: true });
     await page.close();
   }
   await ctx.close();
