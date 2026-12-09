@@ -37,7 +37,7 @@ for (const mobile of [false, true]) {
     }
     const name = (mobile ? "m-" : "d-") + p.replace(/[^\w]+/g, "_");
     await page.screenshot({ path: `shots/${name}.png`, fullPage: !mobile && ["index.html", "events.html"].includes(p) ? false : false });
-    if (!mobile && ["index.html", "events.html", "event.html?id=f221681", "services.html", "packages.html", "service.html?category=dj", "service.html?category=wedding"].includes(p) || (mobile && p === "packages.html")) await page.screenshot({ path: `shots/${name}-full.png`, fullPage: true });
+    if (!mobile && ["index.html", "events.html", "event.html?id=f221681", "services.html", "packages.html", "service.html?category=dj", "service.html?category=wedding"].includes(p) || (mobile && p === "packages.html")) await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } window.scrollTo(0, 0); await new Promise((r) => setTimeout(r, 800)); }).then(() => page.screenshot({ path: `shots/${name}-full.png`, fullPage: true }));
     await page.close();
   }
   await ctx.close();
