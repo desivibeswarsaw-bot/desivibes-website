@@ -6,8 +6,8 @@ import sharp from "sharp";
 const root = process.cwd(); const tmp = path.join(root, "media-tmp"); await fs.mkdir(tmp, { recursive: true });
 const docs = [];
 
-const SPONSORS = [["coco-lounge", "Coco Lounge", "coco-lounge.png"], ["dj-viru", "DJ VIRU", "dj-viru.png"], ["coco-shisha", "Coco Shisha", "coco-shisha.png"], ["razvi-events", "Razvi Events", "razvi-events.png"], ["tygmont", "Tygmont Live Club", "tygmont.png"]];
-SPONSORS.forEach(([id, title, file], i) => docs.push({ _id: `sponsor-${id}`, _type: "sponsor", title, logo: { _type: "image", _sanityAsset: `image@file://${path.join(root, "media/sponsors", file)}` }, position: i + 1, hidden: false }));
+const SPONSORS = [["coco-lounge", "Coco Lounge", "coco-lounge.png"], ["dj-viru", "DJ VIRU", "dj-viru.png"], ["coco-shisha", "Coco Shisha", "coco-shisha.png"], ["razvi-events", "Razvi Events", "razvi-events.png"], ["tygmont", "Tygmont Live Club", "tygmont.png"], ["kafe-fajka", "Kafe Fajka", "kafe-fajka.png", true]];
+SPONSORS.forEach(([id, title, file, darkBg], i) => docs.push({ _id: `sponsor-${id}`, _type: "sponsor", title, ...(darkBg ? { darkBg: true } : {}), logo: { _type: "image", _sanityAsset: `image@file://${path.join(root, "media/sponsors", file)}` }, position: i + 1, hidden: false }));
 
 // Best extra Diwali photos, best first (numbers from the Drive file names).
 const PICKS = ["023","140","052","208","206","046","015","183","022","065","205","120","152","141","187","190","196","197","033","031","008","088","086","070","069","054","058","039","040","064","063","084","078","099","114","124","127","146","158","171","193","211","220","223","227","238","241","025","007","002","082","098"];

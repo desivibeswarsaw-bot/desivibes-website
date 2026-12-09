@@ -674,3 +674,4 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .lb-pic img{display:block}
 .lb-shield,.mosaic .tile:before{content:"";position:absolute;inset:0;z-index:2;background:transparent;-webkit-touch-callout:none}
 .mosaic .tile:before{display:block}
+.sp-logo.dark{background:linear-gradient(160deg,#17120c,#070605);border-color:rgba(212,175,55,.75)}

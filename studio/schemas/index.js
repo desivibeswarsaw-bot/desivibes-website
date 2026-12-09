@@ -206,6 +206,7 @@ export const sponsor = defineType({
     defineField({ name: "title", title: "Sponsor name", type: "string", validation: (r) => r.required() }),
     defineField({ name: "logo", title: "Logo (PNG with transparent background is best)", type: "image", validation: (r) => r.required() }),
     defineField({ name: "url", title: "Website or Instagram (optional)", type: "url" }),
+    defineField({ name: "darkBg", title: "White or light logo (show it on a black card)", type: "boolean", initialValue: false }),
     position, hidden
   ],
   orderings: [{ title: "Order", name: "pos", by: [{ field: "position", direction: "asc" }] }],
