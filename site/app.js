@@ -227,7 +227,7 @@ function openLb(list, start) {
   box.setAttribute("aria-label", "Photo viewer");
   box.innerHTML = `<button class="lb-x" aria-label="Close">×</button>${list.length > 1 ? `<button class="lb-prev" aria-label="Previous photo">‹</button><button class="lb-next" aria-label="Next photo">›</button>` : ""}<figure><img alt=""><figcaption><span class="lb-cap"></span><span class="lb-count"></span></figcaption></figure>`;
   const im = box.querySelector("img");
-  const show = (k) => { i = (k + list.length) % list.length; const a = list[i]; im.src = a.getAttribute("href"); im.alt = a.dataset.alt || ""; box.querySelector(".lb-cap").textContent = a.dataset.alt || ""; box.querySelector(".lb-count").textContent = list.length > 1 ? `${i + 1} / ${list.length}` : ""; const nx = list[(i + 1) % list.length]; if (nx) { const pre = new Image(); pre.src = nx.getAttribute("href"); } };
+  const show = (k) => { i = (k + list.length) % list.length; const a = list[i]; im.src = a.dataset.full || a.getAttribute("href"); im.alt = a.dataset.alt || ""; box.querySelector(".lb-cap").textContent = a.dataset.alt || ""; box.querySelector(".lb-count").textContent = list.length > 1 ? `${i + 1} / ${list.length}` : ""; const nx = list[(i + 1) % list.length]; if (nx) { const pre = new Image(); pre.src = nx.getAttribute("href"); } };
   const close = () => { box.remove(); document.removeEventListener("keydown", key); document.body.classList.remove("lb-open"); };
   const key = (e) => { if (e.key === "Escape") close(); if (e.key === "ArrowRight") show(i + 1); if (e.key === "ArrowLeft") show(i - 1); };
   box.addEventListener("click", (e) => { if (e.target.closest(".lb-next")) return show(i + 1); if (e.target.closest(".lb-prev")) return show(i - 1); if (e.target === im || (e.target.closest("figure") && !e.target.closest("figcaption"))) return show(i + 1); close(); });
@@ -849,3 +849,8 @@ if (page === "index" || page === "about") renderSponsors();
 // ===== Photo protection: no right-click save, no drag, no long-press save. (Screenshots can't be blocked by any website.) =====
 document.addEventListener("contextmenu", (e) => { if (e.target.closest("img, .tile, .lightbox, .mosaic, picture, video, .pe-media, .ev-media, .evx-poster, .ig-tile")) e.preventDefault(); });
 document.addEventListener("dragstart", (e) => { if (e.target.closest("img, a.tile")) e.preventDefault(); });
+// Photo links carry no image address (no "open in new tab" / "download linked file"): move href to data-full.
+const hidePhotoLinks = (root) => (root.querySelectorAll ? root : document).querySelectorAll("a[data-lb][href]").forEach((a) => { a.dataset.full = a.getAttribute("href"); a.removeAttribute("href"); a.setAttribute("role", "button"); a.tabIndex = 0; });
+hidePhotoLinks(document);
+new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && hidePhotoLinks(n)))).observe(document.body, { childList: true, subtree: true });
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches && e.target.matches("a[data-lb]")) e.target.click(); });
