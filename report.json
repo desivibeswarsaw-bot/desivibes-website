@@ -1,0 +1,196 @@
+[
+ {
+  "page": "index.html",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "events.html",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "event.html?id=f221681",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "gallery.html",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "gallery.html?id=past-diwali-glowfest-2026",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "artists.html",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "artist.html?id=artist-dj-viru",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "services.html",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "service.html?category=sound",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "service.html?category=dj",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "service.html?category=wedding",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "artist.html?id=artist-dj-manali",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "packages.html",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "contact.html",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "about.html",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "faq.html",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "partner.html",
+  "mobile": false,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "admin/",
+  "mobile": false,
+  "ok": false,
+  "miss": [],
+  "failed": false,
+  "errs": [
+   "Access to fetch at 'https://kkp3crlc.api.sanity.io/v2026-11-24/users/me?tag=sanity.studio.users.get-current.initial&includeUserAttributes=true' from origin 'https://claude-project-thread-md42ke.desivibes.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+   "Failed to load resource: net::ERR_FAILED",
+   "Access to fetch at 'https://kkp3crlc.api.sanity.io/v2026-11-24/users/me?tag=sanity.studio.users.get-current.initial&includeUserAttributes=true' from origin 'https://claude-project-thread-md42ke.desivibes.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "page": "index.html",
+  "mobile": true,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "services.html",
+  "mobile": true,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "service.html?category=dj",
+  "mobile": true,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "packages.html",
+  "mobile": true,
+  "ok": true,
+  "miss": [],
+  "failed": false,
+  "errs": []
+ },
+ {
+  "page": "admin/",
+  "mobile": true,
+  "ok": false,
+  "miss": [],
+  "failed": false,
+  "errs": [
+   "Access to fetch at 'https://kkp3crlc.api.sanity.io/v2026-11-24/users/me?tag=sanity.studio.users.get-current.initial&includeUserAttributes=true' from origin 'https://claude-project-thread-md42ke.desivibes.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+   "Failed to load resource: net::ERR_FAILED",
+   "Access to fetch at 'https://kkp3crlc.api.sanity.io/v2026-11-24/users/me?tag=sanity.studio.users.get-current.initial&includeUserAttributes=true' from origin 'https://claude-project-thread-md42ke.desivibes.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ }
+]
