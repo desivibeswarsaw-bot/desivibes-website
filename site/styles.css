@@ -668,5 +668,9 @@ body{background:radial-gradient(1200px 700px at 10% -10%,rgba(123,63,228,.10),tr
 img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .lightbox figure,.mosaic .tile{position:relative}
 .lightbox figure img{pointer-events:none}
-.lightbox figure:after,.mosaic .tile:after{content:"DESI VIBES";position:absolute;right:12px;bottom:10px;z-index:3;font:600 11px/1 Montserrat,sans-serif;letter-spacing:.35em;color:rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
-.lightbox figure:after{font-size:13px;right:18px;bottom:46px}
+.lb-pic:after,.mosaic .tile:after{content:"DESI VIBES";position:absolute;right:12px;bottom:10px;z-index:3;font:600 11px/1 Montserrat,sans-serif;letter-spacing:.35em;color:rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
+.lb-pic:after{font-size:13px;right:18px;bottom:16px}
+.lb-pic{position:relative;display:block;max-width:100%}
+.lb-pic img{display:block}
+.lb-shield,.mosaic .tile:before{content:"";position:absolute;inset:0;z-index:2;background:transparent;-webkit-touch-callout:none}
+.mosaic .tile:before{display:block}
