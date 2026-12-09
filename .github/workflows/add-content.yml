@@ -8,6 +8,11 @@ on:
         description: "Only sponsors (skip photos)"
         type: boolean
         default: false
+      job:
+        description: "content = sponsors/photos; weddings-preview = add wedding packages + services as preview only; weddings-live = show them on the live site"
+        default: content
+        type: choice
+        options: [content, weddings-preview, weddings-live]
       mode:
         description: "missing = only add new items (safe); replace = overwrite the same items"
         default: missing
@@ -23,11 +28,20 @@ jobs:
           node-version: 22
       - run: npm ci
         working-directory: studio
-      - run: npm i --no-save sharp@0.34
-      - run: node scripts/add-content.mjs
+      - if: inputs.job != 'content'
+        run: node scripts/add-weddings.mjs
+        env:
+          STAGE: ${{ inputs.job == 'weddings-live' && 'live' || 'preview' }}
+          REPLACE: ${{ inputs.mode == 'replace' && '1' || '' }}
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+      - if: inputs.job == 'content'
+        run: npm i --no-save sharp@0.34
+      - if: inputs.job == 'content'
+        run: node scripts/add-content.mjs
         env:
           ONLY_SPONSORS: ${{ inputs.only_sponsors && '1' || '' }}
-      - run: npx sanity dataset import ../seed/additions.ndjson production --${{ inputs.mode }}
+      - if: inputs.job == 'content'
+        run: npx sanity dataset import ../seed/additions.ndjson production --${{ inputs.mode }}
         working-directory: studio
         env:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}

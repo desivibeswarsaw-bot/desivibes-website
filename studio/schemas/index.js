@@ -24,6 +24,8 @@ const hidden = defineField({ name: "hidden", title: "Hide from website", type: "
 const featured = defineField({ name: "featured", title: "Show on homepage (featured)", type: "boolean", initialValue: false });
 const position = defineField({ name: "position", title: "Order number", type: "number", description: "Smaller numbers show first." });
 const tags = (name, title, list) => defineField({ name, title, type: "array", of: [{ type: "string" }], options: list ? { list, layout: "tags" } : { layout: "tags" } });
+// Set by Claude's content scripts: new items wait as "preview only" until the owner says go live.
+const staging = [defineField({ name: "previewOnly", type: "boolean", hidden: true }), defineField({ name: "replaces", type: "string", hidden: true })];
 const videos = defineField({ name: "videoUrls", title: "Video links (YouTube, Instagram, Facebook)", type: "array", of: [{ type: "url" }] });
 
 export const upcomingEvent = defineType({
@@ -110,7 +112,7 @@ export const artist = defineType({
     defineField({ name: "travelRegion", title: "Travels to", type: "string" }),
     defineField({ name: "instagramUrl", title: "Instagram", type: "url" }),
     defineField({ name: "seoDescription", title: "Google description", type: "text", rows: 2 }),
-    featured, hidden
+    featured, hidden, ...staging
   ],
   preview: { select: { title: "title", subtitle: "category", media: "profileImage" } }
 });
@@ -121,7 +123,11 @@ export const serviceCategory = defineType({
     defineField({ name: "title", title: "Name", type: "string", validation: (r) => r.required() }),
     slug(),
     defineField({ name: "description", title: "Short description", type: "text", rows: 2 }),
-    pic("image", "Photo"), position, hidden
+    pic("image", "Photo"),
+    rich("body", "More about this service", "Shown on the service's own page. Use bullets for what is included."),
+    defineField({ name: "price", title: "Price line (optional)", type: "string", description: "For example: Wedding packages from 16,500 PLN. Leave empty to show no price." }),
+    defineField({ name: "artists", title: "Artists to show on this page", type: "array", of: [{ type: "reference", to: [{ type: "artist" }] }] }),
+    position, hidden, ...staging
   ],
   orderings: [{ title: "Order", name: "pos", by: [{ field: "position", direction: "asc" }] }],
   preview: { select: { title: "title", subtitle: "description", media: "image" } }
@@ -155,7 +161,10 @@ export const eventPackage = defineType({
     defineField({ name: "eventType", title: "For which event", type: "string" }),
     defineField({ name: "summary", title: "Short summary", type: "text", rows: 2 }),
     rich("inclusions", "What's included"), rich("addOns", "Extras"),
-    pic("heroImage", "Photo"), position, hidden
+    defineField({ name: "price", title: "Price", type: "string", description: "For example: 18,000 PLN. Leave empty to show no price." }),
+    defineField({ name: "showFrom", title: "Show \"from\" before the price", type: "boolean", initialValue: true }),
+    defineField({ name: "priceNote", title: "Small note under the price", type: "string", description: "For example: Guide price for about 100 guests." }),
+    pic("heroImage", "Photo"), position, hidden, ...staging
   ],
   orderings: [{ title: "Order", name: "pos", by: [{ field: "position", direction: "asc" }] }],
   preview: { select: { title: "title", subtitle: "eventType", media: "heroImage" } }

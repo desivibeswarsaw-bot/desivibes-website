@@ -1,7 +1,7 @@
 // Desi Vibes website. Content comes from Sanity (edit it at /admin): UpcomingEvents, PastEvents,
 // GalleryPhotos, Artists, ServiceCategories, Suppliers, Packages, SocialLinks. Upcoming events also
 // sync live from Fienta (organiser 22433). Enquiries go to /api/enquiry and appear in the admin.
-import { queryItems, getItemById, insertItem, imgSrc } from "/js/cms.js";
+import { queryItems, getItemById, insertItem, imgSrc } from "/js/cms.js?v=19";
 
 const PIC = {
   home: "/img/7a85981f40-4554e9.jpg",
@@ -212,8 +212,9 @@ const serviceCards = (items, limit) => items === null ? failed() : `<div class="
 // Packages
 async function loadPackages() { return q("Packages", { filters: [PUB], sort: [{ field: "position", direction: "asc" }], limit: 50 }); }
 const PKG_PIC = (t, i) => { const s = String(t || "").toLowerCase(); if (/wedd|mehndi|sangeet|shaadi/.test(s)) return PIC.wedding; if (/corporate|gala|business/.test(s)) return PIC.lights; if (/concert|live|band/.test(s)) return PIC.concert; if (/dj|party|club|night/.test(s)) return PIC.dj; if (/birthday|private|celebr/.test(s)) return PIC.party; return [PIC.crowd, PIC.home, PIC.real2][i % 3]; };
-const packageCards = (items) => items === null ? failed() : !items.length ? `<div class="empty"><h3>Packages coming soon</h3><p>Ask us for a custom quote.</p></div>` :
-  `<div class="pkg-grid">${items.map((p, i) => `<article class="pkg" style="--i:${i}"><div class="pkg-media">${img(p.heroImage, 900, 1100, PKG_PIC(p.title, i), p.title)}</div><div class="pkg-body"><span class="pkg-kicker">SIGNATURE EXPERIENCE</span><h3>${esc(p.title)}</h3><p>${esc(p.summary || "")}</p>${p.inclusions ? `<div class="rich pkg-incl">${clean(p.inclusions)}</div>` : ""}${p.addOns ? `<p class="pkg-kicker" style="margin-top:12px">OPTIONAL ADD-ONS</p><div class="rich pkg-incl">${clean(p.addOns)}</div>` : ""}<a href="contact.html?service=${encodeURIComponent(p.title)}" class="btn gold small">REQUEST CUSTOM QUOTE ↗</a></div></article>`).join("")}</div>`;
+const pkgPrice = (p) => p.price ? `<div class="pkg-price">${p.showFrom === false ? "" : "<small>FROM</small>"}<b>${esc(p.price)}</b>${p.priceNote ? `<span>${esc(p.priceNote)}</span>` : ""}</div>` : (p.priceNote ? `<p class="pkg-note">${esc(p.priceNote)}</p>` : "");
+const packageCards = (items, cls) => items === null ? failed() : !items.length ? `<div class="empty"><h3>Packages coming soon</h3><p>Ask us for a custom quote.</p></div>` :
+  `<div class="pkg-grid${cls ? " " + cls : ""}">${items.map((p, i) => `<article class="pkg${p.price ? " priced" : ""}" style="--i:${i}"><div class="pkg-media">${img(p.heroImage, 900, 1100, PKG_PIC(p.title, i), p.title)}</div><div class="pkg-body"><span class="pkg-kicker">${esc(cls && p.eventType ? p.eventType.toUpperCase() : "SIGNATURE EXPERIENCE")}</span><h3>${esc(p.title)}</h3>${pkgPrice(p)}<p>${esc(p.summary || "")}</p>${p.inclusions ? `<div class="rich pkg-incl">${clean(p.inclusions)}</div>` : ""}${p.addOns ? `<p class="pkg-kicker" style="margin-top:12px">OPTIONAL ADD-ONS</p><div class="rich pkg-incl">${clean(p.addOns)}</div>` : ""}<a href="contact.html?type=${encodeURIComponent(/wedd/i.test(p.eventType || p.title) ? "Wedding" : "")}&service=${encodeURIComponent(p.title)}" class="btn gold small">${p.price ? "CHECK MY DATE" : "REQUEST CUSTOM QUOTE"} ↗</a></div></article>`).join("")}</div>`;
 // Gallery
 async function loadPast(limit) { return q("PastEvents", { filters: [PUB], sort: [{ field: "eventDate", direction: "desc" }], limit: limit || 60 }); }
 const galleryCards = (items) => items === null ? failed() : !items.length ? `<div class="empty"><h3>Event memories coming soon</h3><p>Photos and videos from past Desi Vibes events will appear here.</p><a class="btn" href="https://www.instagram.com/desivibez.warsaw/" target="_blank" rel="noopener">SEE INSTAGRAM ↗</a></div>` : pastCards(items);
@@ -335,7 +336,10 @@ if (page === "service") {
     fill(".pagehero h1", esc(s.title)); fill(".pagehero p", esc(s.description || ""));
     const list = (sups || []).filter((x) => (x.categories || []).some((c) => (c && (c._id || c)) === s._id));
     const supHtml = list.length ? `<div class="cards" style="margin-top:50px">${list.map((x) => `<article class="card"><div class="card-media">${img(x.heroImage || x.logo || (x.photos && x.photos[0]), 800, 600, CAT_PIC[s.slug] || PIC.lights, x.title)}</div><div class="card-body"><span class="pill">${esc([x.city, x.country].filter(Boolean).join(", ") || "Poland")}</span><h3>${esc(x.title)}</h3><div class="rich">${clean(x.bio)}</div><a class="textlink" href="contact.html?service=${encodeURIComponent(s.title + " – " + x.title)}">REQUEST A QUOTE ↗</a></div></article>`).join("")}</div>` : "";
-    fill("#serviceDetail", `<a class="back" href="services.html">← ALL SERVICES</a><div class="feature">${img(s.image, 1000, 750, CAT_PIC[s.slug] || PIC.lights, s.title)}<div><span class="eyebrow">EVENT SERVICES</span><h2>${esc(s.title)}</h2><p>${esc(s.description || "")} Send your event date, city, guest count and requirements for a tailored quote.</p><a class="btn gold" href="contact.html?service=${encodeURIComponent(s.title)}">REQUEST A QUOTE ↗</a></div></div>${supHtml}`);
+    const arts = (s.artistCards || []).filter((a) => a && a.pub);
+    const artHtml = arts.length ? `<div class="svc-artists">${section("MEET THE TEAM", "BOOK <em>DIRECT</em>", "")}<div class="cards">${arts.map((a) => `<a class="card" href="artist.html?id=${encodeURIComponent(a.slug || a._id)}"><div class="card-media">${img(a.img, 800, 800, PIC.dj, a.title)}</div><div class="card-body"><span class="pill">${esc(a.category || "Artist")}</span><h3>${esc(a.title)}</h3><span class="textlink">VIEW PROFILE ↗</span></div></a>`).join("")}</div></div>` : "";
+    const body = clean(s.body);
+    fill("#serviceDetail", `<a class="back" href="services.html">← ALL SERVICES</a><div class="feature svc-feature">${img(s.image, 1000, 750, CAT_PIC[s.slug] || PIC.lights, s.title)}<div><span class="eyebrow">EVENT SERVICES</span><h2>${esc(s.title)}</h2>${body ? `<div class="rich svc-body">${body}</div>` : `<p>${esc(s.description || "")}</p>`}${s.price ? `<p class="svc-price">${esc(s.price)}</p>` : ""}<p class="svc-ask">Send us your date, city and guest count and we will come back with a tailored quote.</p><div class="inline-links"><a class="btn gold" href="contact.html?service=${encodeURIComponent(s.title)}">REQUEST A QUOTE ↗</a>${/wedd/i.test(s.title) ? `<a class="btn" href="packages.html#weddings">SEE WEDDING PACKAGES ↗</a>` : ""}</div></div></div>${artHtml}${supHtml}`);
   });
 }
 
@@ -673,10 +677,18 @@ const PLAN_TYPES = [
 ];
 function renderPlanning() {
   app.innerHTML = head("TAILORED TO YOUR EVENT", "EVENT PLANNING", "Club nights, corporate events, weddings and private celebrations. Choose your event and get a quotation.", PIC.wedding) +
-    `<section class="section wrap"><div class="plan-nav">${PLAN_TYPES.map((t) => `<a class="chip" href="#${t.id}">${t.title}</a>`).join("")}</div>
-    <div class="plan-list">${PLAN_TYPES.map((t, i) => `<article class="plan rv${i % 2 ? " flip" : ""}" id="${t.id}"><div class="plan-media">${img("", 0, 0, t.pic(), t.title)}</div><div class="plan-body"><span class="eyebrow">EVENT TYPE</span><h2>${t.title}</h2><p>${t.text}</p><ul>${t.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><div class="plan-cta"><a class="btn gold" href="contact.html?type=${encodeURIComponent(t.type)}">GET A QUOTATION ↗</a><a class="btn" href="${CHAT.url}" target="_blank" rel="noopener">ASK ON ${CHAT.up} ↗</a></div></div></article>`).join("")}</div></section>
+    `<section class="section wrap"><div class="plan-nav"><a class="chip chip-gold" href="#weddings">WEDDING PACKAGES</a>${PLAN_TYPES.map((t) => `<a class="chip" href="#${t.id}">${t.title}</a>`).join("")}</div>
+    <div class="plan-list">${PLAN_TYPES.map((t, i) => `<article class="plan rv${i % 2 ? " flip" : ""}" id="${t.id}"><div class="plan-media">${img("", 0, 0, t.pic(), t.title)}</div><div class="plan-body"><span class="eyebrow">EVENT TYPE</span><h2>${t.title}</h2><p>${t.text}</p><ul>${t.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><div class="plan-cta"><a class="btn gold" href="contact.html?type=${encodeURIComponent(t.type)}">GET A QUOTATION ↗</a>${/^wedding/.test(t.id) ? `<a class="btn" href="#weddings">SEE WEDDING PACKAGES ↗</a>` : `<a class="btn" href="${CHAT.url}" target="_blank" rel="noopener">ASK ON ${CHAT.up} ↗</a>`}</div></div></article>`).join("")}</div></section>
+    <section class="section wrap" id="weddings" style="scroll-margin-top:110px" hidden>${section("WEDDINGS", "WEDDING <em>PACKAGES</em>", "Two DJs, live dhol and an English-speaking host in every package, with music for Polish and Indian guests alike. Prices are starting points, confirmed once we know your date, venue, guest count and final setup.")}<div id="weddingList"></div></section>
     <section class="section wrap">${section("PACKAGES", "SIGNATURE <em>PACKAGES</em>", "Ready-made starting points. Every package is quoted to your event.")}<div id="packageList">${loading()}</div></section>`;
-  loadPackages().then((i) => fill("#packageList", packageCards(i)));
+  loadPackages().then((i) => {
+    if (!i) { fill("#packageList", packageCards(i)); return; }
+    const isWed = (p) => /wedding/i.test(p.eventType || "") && (p.price || /add|extra/i.test(p.eventType || ""));
+    const wed = i.filter(isWed);
+    if (wed.length) { document.getElementById("weddings").hidden = false; fill("#weddingList", packageCards(wed, "wed")); }
+    fill("#packageList", packageCards(i.filter((p) => !isWed(p))));
+    if (location.hash === "#weddings") document.getElementById("weddings").scrollIntoView();
+  });
 }
 if (page === "packages") renderPlanning();
 

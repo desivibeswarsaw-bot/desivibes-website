@@ -12,7 +12,7 @@ const TYPES = {
   GalleryPhotos: { type: "galleryPhoto", img: ["image"], ref: ["pastEvent"], extra: `"videoFile": videoFile.asset->url` },
   Artists: { type: "artist", img: ["profileImage", "heroImage"], gal: ["photos"], rich: ["bio"] },
   Suppliers: { type: "supplier", img: ["logo", "heroImage"], gal: ["photos"], rich: ["bio"], refs: ["categories"] },
-  ServiceCategories: { type: "serviceCategory", img: ["image"] },
+  ServiceCategories: { type: "serviceCategory", img: ["image"], rich: ["body"], extra: () => `"artistCards": artists[]->{_id, title, category, "slug": slug.current, "img": profileImage.asset->url, "pub": ${PUB_EXPR}}` },
   Packages: { type: "eventPackage", img: ["heroImage"], rich: ["inclusions", "addOns"] },
   SocialLinks: { type: "socialLink" },
   InstagramPosts: { type: "instagramPost" },
@@ -22,20 +22,26 @@ const TYPES = {
 };
 const FIELD = /^[A-Za-z]\w*$/;
 
+// Preview addresses (anything except the live domains) also show new items marked "preview only"
+// and hide the items they replace, so the owner can check them before going live.
+const LIVE_HOSTS = ["desivibes.pl", "www.desivibes.pl", "desivibes.pages.dev"];
+export const PREVIEW = typeof location !== "undefined" && !LIVE_HOSTS.includes(location.hostname);
+const PUB_EXPR = PREVIEW ? `(previewOnly == true || (!(hidden == true) && !(_id in *[previewOnly == true].replaces)))` : `!(hidden == true)`;
+
 function projection(t, include = []) {
-  const p = ["...", `"slug": coalesce(slug.current, slug)`, `"published": !(hidden == true)`];
+  const p = ["...", `"slug": coalesce(slug.current, slug)`, `"published": ${PUB_EXPR}`];
   (t.img || []).forEach((f) => p.push(`"${f}": ${f}.asset->url`));
   (t.gal || []).forEach((f) => p.push(`"${f}": ${f}[]{"src": asset->url, "title": caption, "type": "image"}`));
   (t.ref || []).forEach((f) => p.push(`"${f}": ${f}._ref`));
   (t.refs || []).forEach((f) => p.push(include.includes(f) ? `"${f}": ${f}[]->{_id, title, "slug": slug.current}` : `"${f}": ${f}[]._ref`));
-  if (t.extra) p.push(t.extra);
+  if (t.extra) p.push(typeof t.extra === "function" ? t.extra() : t.extra);
   return `{${p.join(", ")}}`;
 }
 
 function where(t, filters, params) {
   const parts = [`_type == "${t.type}"`, `!(_id in path("drafts.**"))`];
   (filters || []).forEach((f, i) => {
-    if (f.field === "published") { parts.push(f.value ? `!(hidden == true)` : `hidden == true`); return; }
+    if (f.field === "published") { parts.push(f.value ? PUB_EXPR : `!${PUB_EXPR}`); return; }
     if (!FIELD.test(f.field)) return;
     const key = `v${i}`;
     const field = (t.ref || []).includes(f.field) ? `${f.field}._ref` : f.field;
