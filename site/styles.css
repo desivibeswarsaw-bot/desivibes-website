@@ -637,3 +637,13 @@ body{background:radial-gradient(1200px 700px at 10% -10%,rgba(123,63,228,.10),tr
 .ev-frame h3:after{content:"";display:block;width:64px;height:2px;margin-top:20px;background:linear-gradient(90deg,#f3d27a,#d4af37);transition:width .5s}
 .ev:hover .ev-frame h3:after{width:120px}
 @media(max-width:900px){.ev.has-poster .ev-media,.ev.has-poster.flip .ev-media,.ev.has-poster .ev-frame,.ev.has-poster.flip .ev-frame{grid-column:auto}.ev.has-poster .ev-media{height:auto;aspect-ratio:16/10}.ev.has-poster .ev-frame{margin-top:10px}}
+/* description from Fienta: normal-size headings, no repeated giant title */
+.evx-about h3.evx-dh{font-family:var(--serif);font-size:clamp(20px,2vw,26px);line-height:1.25;color:#f3d27a;margin:26px 0 10px;letter-spacing:.02em}
+.evx-about h1,.evx-about h2{font-size:clamp(20px,2vw,26px)!important;line-height:1.25}
+/* glance grid: no gold-filled empty cell when the count doesn't fill the row */
+.evx-glance{background:#0c0b09!important;gap:0!important}
+.evx-glance div{box-shadow:1px 0 0 rgba(212,175,55,.22),0 1px 0 rgba(212,175,55,.22)}
+.evx-glance div:last-child:nth-child(3n+1){grid-column:span 3}
+.evx-glance div:last-child:nth-child(3n+2){grid-column:span 2}
+@media(max-width:1100px){.evx-glance div:last-child:nth-child(n){grid-column:auto}.evx-glance div:last-child:nth-child(2n+1){grid-column:span 2}}
+@media(max-width:600px){.evx-glance div:last-child:nth-child(n){grid-column:auto}}

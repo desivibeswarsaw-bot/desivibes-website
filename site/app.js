@@ -723,7 +723,10 @@ function renderEventV11() {
     const glance = [["◷", "DATE", evLongDate(e.startDate)], ["♪", "START TIME", evTime(e.startDate)], ["⚑", "DOORS OPEN", e.doorsOpen], ["☾", "ENDS", evTime(e.endDate)], ["⌖", "VENUE", e.venue], ["✉", "ADDRESS", e.address], ["◎", "CITY", [e.city, e.country].filter(Boolean).join(", ")], ["♫", "MUSIC", e.music || EV_DEFAULTS.music], ["★", "LINE-UP", e.artists], ["◆", "TICKETS FROM", e.priceFrom], ["⚠", "AGE", e.ageLimit || EV_DEFAULTS.ageLimit], ["✧", "DRESS CODE", e.dressCode || EV_DEFAULTS.dressCode]].filter(([, , v]) => v);
     const hi = evLines(e.highlights); const gtk = evLines(e.goodToKnow); const fq = evFaq(e.eventFaq);
     const artists = String(e.artists || "").split(/\s*[,&+|\/]\s*|\s+x\s+/i).map((x) => x.trim()).filter(Boolean);
-    const desc = clean(e.description).trim();
+    const norm = (x) => String(x || "").replace(/<[^>]+>/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
+    const desc = clean(e.description).trim()
+      .replace(/^(\s*<(h[1-6]|p)[^>]*>([\s\S]*?)<\/\2>)/i, (m, all, tag, inner) => (norm(inner) && norm(e.title) && norm(inner).startsWith(norm(e.title)) ? "" : m))
+      .replace(/<(h[1-6])([^>]*)>([\s\S]*?)<\/\1>/gi, (m, tag, at, inner) => `<h3 class="evx-dh">${inner.replace(/\p{Extended_Pictographic}\uFE0F?/gu, "").trim()}</h3>`).trim();
     const block = (eyebrow, title, body, cls) => `<section class="evx-block rv ${cls || ""}"><span class="eyebrow">${eyebrow}</span><h2>${title}</h2>${body}</section>`;
     const main = [
       block("ALL THE DETAILS", "EVENT AT A <em>GLANCE</em>", `<dl class="evx-glance">${glance.map(([ic, k, v]) => `<div><span class="evx-ic" aria-hidden="true">${ic}</span><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`),
