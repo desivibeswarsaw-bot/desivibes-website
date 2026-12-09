@@ -1,6 +1,9 @@
 name: Remove Wix images
 on:
   workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/dewix.mjs", ".github/workflows/dewix.yml"]
 permissions:
   contents: write
 jobs:
