@@ -35,7 +35,7 @@ export const upcomingEvent = defineType({
     defineField({ name: "tagline", title: "Short tagline", type: "string", group: "main" }),
     defineField({ name: "startDate", title: "Starts", type: "datetime", group: "main", validation: (r) => r.required() }),
     defineField({ name: "endDate", title: "Ends", type: "datetime", group: "main" }),
-    pic("poster", "Poster", "Main event image."),
+    pic("poster", "Poster", "Upload your own poster to replace the Fienta image. Any shape works (wide or tall), it is shown in full. Use the same event name and date as in Fienta, or paste the Fienta ticket link below, so the site matches them."),
     defineField({ name: "ticketUrl", title: "Ticket link (Fienta)", type: "url", group: "main" }),
     defineField({ name: "venue", title: "Venue", type: "string", group: "main" }),
     defineField({ name: "address", title: "Address", type: "string", group: "main" }),

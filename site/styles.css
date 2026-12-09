@@ -393,7 +393,9 @@ body.lb-open{overflow:hidden}
 .evx-cd{margin-top:34px}.evx-cd .eyebrow{margin-bottom:12px;display:flex}
 .evx-poster{margin:0;position:relative;box-shadow:0 40px 90px -20px #000,0 0 0 1px rgba(212,175,55,.45);transform:rotate(1.2deg)}
 .evx-poster:before{content:"";position:absolute;inset:-12px;border:1px solid rgba(212,175,55,.35);pointer-events:none}
-.evx-poster img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.evx-poster img{width:100%;height:auto;display:block}
+@media(min-width:901px){.evx-hero-in.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
+@media(min-width:901px){.evx-hero-in.wide .evx-poster{transform:rotate(.6deg)}}
 .evx-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start;padding-top:80px;padding-bottom:40px}
 .evx-block{padding:0 0 56px;margin:0 0 56px;border-bottom:1px solid var(--line)}
 .evx-block:last-child{border-bottom:0;margin-bottom:0}
@@ -619,3 +621,19 @@ body{background:radial-gradient(1200px 700px at 10% -10%,rgba(123,63,228,.10),tr
 @media(max-width:600px){.sp-logo{height:84px;width:156px;padding:10px 16px}.sp-logo img{max-height:60px;max-width:120px}}
 
 @media(max-width:1179px){.hero5.has-collage:before{background-position:center,center 30%!important;background-size:cover!important}}
+
+/* v16: full event poster on cards, never cropped */
+.ev-blur{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) brightness(.45) saturate(1.2)}
+.ev-media img.ev-full{position:relative;z-index:1;object-fit:contain}
+.ev:hover .ev-media img.ev-full{transform:scale(1.02)}
+@media(max-width:900px){.evx-hero-in.wide .evx-poster{max-width:100%}}
+.ev.has-poster .ev-media{grid-column:7/13}
+.ev.has-poster.flip .ev-media{grid-column:1/7}
+.ev.has-poster .ev-frame{grid-column:1/7}
+.ev.has-poster.flip .ev-frame{grid-column:7/13}
+.ev.has-poster .ev-media:after{display:none}
+/* title: one short gold rule under the whole title, not under each wrapped line */
+.ev-frame h3 a,.ev-frame h3 a:hover{background:none!important}
+.ev-frame h3:after{content:"";display:block;width:64px;height:2px;margin-top:20px;background:linear-gradient(90deg,#f3d27a,#d4af37);transition:width .5s}
+.ev:hover .ev-frame h3:after{width:120px}
+@media(max-width:900px){.ev.has-poster .ev-media,.ev.has-poster.flip .ev-media,.ev.has-poster .ev-frame,.ev.has-poster.flip .ev-frame{grid-column:auto}.ev.has-poster .ev-media{height:auto;aspect-ratio:16/10}.ev.has-poster .ev-frame{margin-top:10px}}
