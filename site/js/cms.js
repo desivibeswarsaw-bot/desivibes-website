@@ -132,7 +132,11 @@ export async function insertItem(collectionId, data) {
 export function imgSrc(value, width = 600, height = 600) {
   const v = typeof value === "string" ? value : (value && (value.src || value.url)) || "";
   if (!v) return "";
-  if (v.startsWith("https://cdn.sanity.io/")) return `${v.split("?")[0]}?w=${width}&h=${height}&fit=crop&auto=format&q=82`;
+  if (v.startsWith("https://cdn.sanity.io/")) {
+    // Sharp on retina/HD screens: ask for up to 2x the shown size (max 2400 px). Never the original file.
+    const k = Math.min(2, (typeof devicePixelRatio === "number" && devicePixelRatio) || 1, 2400 / Math.max(width, height, 1));
+    return `${v.split("?")[0]}?w=${Math.round(width * k)}&h=${Math.round(height * k)}&fit=crop&auto=format&q=88`;
+  }
   const m = v.match(/^https:\/\/static\.wixstatic\.com\/media\/([^/?#]+)/) || v.match(/^wix:image:\/\/v1\/([^/#]+)/);
   if (m) return `https://static.wixstatic.com/media/${m[1]}/v1/fill/w_${width},h_${height},al_c,q_90/${m[1]}`;
   return v;

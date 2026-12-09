@@ -1,7 +1,7 @@
 // Desi Vibes website. Content comes from Sanity (edit it at /admin): UpcomingEvents, PastEvents,
 // GalleryPhotos, Artists, ServiceCategories, Suppliers, Packages, SocialLinks. Upcoming events also
 // sync live from Fienta (organiser 22433). Enquiries go to /api/enquiry and appear in the admin.
-import { queryItems, getItemById, insertItem, imgSrc } from "/js/cms.js";
+import { queryItems, getItemById, insertItem, imgSrc } from "/js/cms.js?v=19";
 
 const PIC = {
   home: "/img/7a85981f40-4554e9.jpg",
@@ -227,7 +227,7 @@ function openLb(list, start) {
   box.setAttribute("aria-label", "Photo viewer");
   box.innerHTML = `<button class="lb-x" aria-label="Close">×</button>${list.length > 1 ? `<button class="lb-prev" aria-label="Previous photo">‹</button><button class="lb-next" aria-label="Next photo">›</button>` : ""}<figure><span class="lb-pic"><img alt="" draggable="false"><i class="lb-shield" aria-hidden="true"></i></span><figcaption><span class="lb-cap"></span><span class="lb-count"></span></figcaption></figure>`;
   const im = box.querySelector("img");
-  const show = (k) => { i = (k + list.length) % list.length; const a = list[i]; im.src = a.dataset.full || a.getAttribute("href"); im.alt = a.dataset.alt || ""; box.querySelector(".lb-cap").textContent = a.dataset.alt || ""; box.querySelector(".lb-count").textContent = list.length > 1 ? `${i + 1} / ${list.length}` : ""; const nx = list[(i + 1) % list.length]; if (nx) { const pre = new Image(); pre.src = nx.getAttribute("href"); } };
+  const show = (k) => { i = (k + list.length) % list.length; const a = list[i]; im.src = ((u) => { const px = Math.min(2400, Math.round(Math.max(innerWidth, innerHeight) * Math.min(2, devicePixelRatio || 1))); return /cdn\.sanity\.io/.test(u) ? u.replace(/([?&])w=\d+/, "$1w=" + px).replace(/([?&])h=\d+/, "$1h=" + px) : u; })(a.dataset.full || a.getAttribute("href")); im.alt = a.dataset.alt || ""; box.querySelector(".lb-cap").textContent = a.dataset.alt || ""; box.querySelector(".lb-count").textContent = list.length > 1 ? `${i + 1} / ${list.length}` : ""; const nx = list[(i + 1) % list.length]; if (nx) { const pre = new Image(); pre.src = nx.getAttribute("href"); } };
   const close = () => { box.remove(); document.removeEventListener("keydown", key); document.body.classList.remove("lb-open"); };
   const key = (e) => { if (e.key === "Escape") close(); if (e.key === "ArrowRight") show(i + 1); if (e.key === "ArrowLeft") show(i - 1); };
   box.addEventListener("click", (e) => { if (e.target.closest(".lb-next")) return show(i + 1); if (e.target.closest(".lb-prev")) return show(i - 1); if (e.target.closest(".lb-pic")) return show(i + 1); close(); });
