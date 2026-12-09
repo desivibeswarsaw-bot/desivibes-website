@@ -50,7 +50,7 @@ const SERVICES = [
     desc: "Indian, Polish and mixed weddings, mehndi, sangeet and corporate galas.",
     body: ["We know how to bring two cultures onto one dance floor. Pick one of our wedding packages, or build your own night from DJs, sound, lighting, a host, live dhol and dancers."],
     items: ["Two DJs, an English-speaking host and live dhol", "Premium sound and lighting", "Bollywood dancers, workshops and special effects", "Corporate galas and award nights"] },
-  { id: "mc", slug: "mc", title: "MC & Wedding Host", pos: 2.5, replaces: "service-mc",
+  { id: "mc", photo: "mc-host", slug: "mc", title: "MC & Wedding Host", pos: 2.5, replaces: "service-mc",
     desc: "A warm, confident host in English who keeps the whole night flowing.",
     body: ["Your host looks after the timeline so you don't have to: the grand entrance, speeches, first dance, cake and games. Every announcement in English, with a feel for both Indian and Polish traditions."] },
   { id: "dhol", slug: "dhol", title: "Live Indian Dhol", pos: 2.6,
@@ -94,7 +94,7 @@ async function preview() {
     priceNote: p.note || (p.price ? "Guide price for about 100 guests" : undefined), heroImage: await photo(p.photo), position: (i + 1) / 10,
     hidden: true, previewOnly: true, replaces: p.replaces });
   for (const s of SERVICES) docs.push({ _id: `svc-${s.id}`, _type: "serviceCategory", title: s.title, slug: { _type: "slug", current: s.slug },
-    description: s.desc, body: [...s.body.map(para), ...(s.items ? bullets(s.items) : [])], price: s.price, image: await photo(s.id),
+    description: s.desc, body: [...s.body.map(para), ...(s.items ? bullets(s.items) : [])], price: s.price, image: await photo(s.photo || s.id),
     artists: (s.artists || []).map((r) => ({ _type: "reference", _key: key(), _ref: r, _weak: true })), position: s.pos,
     hidden: true, previewOnly: true, replaces: s.replaces });
   const tx = client.transaction();
