@@ -47,11 +47,20 @@ function where(t, filters, params) {
   return parts.join(" && ");
 }
 
+// Content is read through our own /api/q (same address as the site), so it works on every
+// address (desivibes.pl, www, pages.dev, previews) without Sanity CORS settings. Direct Sanity is the fallback.
+let proxyOk = true;
 async function groq(query, params = {}) {
-  const u = new URL(API);
-  u.searchParams.set("query", query);
-  for (const [k, v] of Object.entries(params)) u.searchParams.set("$" + k, JSON.stringify(v));
-  const r = await fetch(u, { headers: { Accept: "application/json" } });
+  const qs = new URLSearchParams({ query });
+  for (const [k, v] of Object.entries(params)) qs.set("$" + k, JSON.stringify(v));
+  if (proxyOk && /^https?:$/.test(location.protocol)) {
+    try {
+      const r = await fetch("/api/q?" + qs, { headers: { Accept: "application/json" } });
+      if (r.ok && /json/.test(r.headers.get("content-type") || "")) return (await r.json()).result;
+      if (r.status === 404 || r.status === 405) proxyOk = false;
+    } catch (e) { /* fall back below */ }
+  }
+  const r = await fetch(API + "?" + qs, { headers: { Accept: "application/json" } });
   if (!r.ok) throw new Error("Sanity " + r.status);
   return (await r.json()).result;
 }
