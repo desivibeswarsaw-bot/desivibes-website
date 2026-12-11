@@ -8,6 +8,11 @@ on:
         description: "Only sponsors (skip photos)"
         type: boolean
         default: false
+      set:
+        description: "What to add: all, or only diwali-night-2025"
+        default: all
+        type: choice
+        options: [all, diwali-night-2025]
       mode:
         description: "missing = only add new items (safe); replace = overwrite the same items"
         default: missing
@@ -26,6 +31,7 @@ jobs:
       - run: npm i --no-save sharp@0.34
       - run: node scripts/add-content.mjs
         env:
+          SET: ${{ inputs.set }}
           ONLY_SPONSORS: ${{ inputs.only_sponsors && '1' || '' }}
       - run: npx sanity dataset import ../seed/additions.ndjson production --${{ inputs.mode }}
         working-directory: studio
